@@ -21,7 +21,7 @@
 - 地圖要顯示「© OpenStreetMap contributors」。
 - 巴士時刻表只放會搭的和後備的班次，附官方連結。
 - 建立 GitHub repo、第一次上傳、授權 GitHub App，三件事各自要使用者明確同意。
-- 專案在 `Han-agent/tools/naeba-trip`，有自己的 git。所有 git 指令都在這個資料夾裡執行，不要在 Han-agent 執行。
+- 這個資料夾有自己的 git。所有 git 指令都在這裡執行，不要在上層資料夾執行。
 
 ## 檔案分工
 
@@ -67,7 +67,7 @@
   "scripts": {
     "test": "node --test",
     "stamp": "node scripts/stamp.mjs",
-    "preview": "python3 -m http.server 5190"
+    "preview": "python3 -m http.server 5190 --bind 127.0.0.1"
   }
 }
 ```
@@ -1673,7 +1673,7 @@ npm test && git add -A && git commit -m "加入主畫面和離線使用，版本
 
 **Files:**
 - Create: `CLAUDE.md`、`README.md`
-- Modify: `Han-agent/vault/20_專案/個人/naeba-trip/README.md`（不在這個 git 裡）
+- Modify: 上層專案裡的進度頁（不在這個 git 裡）
 
 - [x] **Step 1: 寫給新 session 看的規則**
 
@@ -1747,11 +1747,10 @@ Expected: 22 個測試全過
 Run: `git log --format='%an %ae' | sort -u && grep -rnE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' --include='*' . --exclude-dir=.git`
 Expected: 只有 GitHub 匿名信箱和 Claude 的署名信箱
 
-- [x] **Step 4: Commit，並更新 Han-agent 的專案頁**
+- [x] **Step 4: Commit，並更新上層專案的進度頁**
 
 ```bash
 git add -A && git commit -m "接手文件"
-cd ../.. && python3 scripts/vault/project_md.py set "naeba-trip" --狀態 等待中 --下一步 "看過截圖，決定要不要上線" --在等誰 "Han"
 ```
 
 ---

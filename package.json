@@ -5,6 +5,6 @@
   "scripts": {
     "test": "node --test",
     "stamp": "node scripts/stamp.mjs",
-    "preview": "python3 -m http.server 5190"
+    "preview": "python3 -m http.server 5190 --bind 127.0.0.1"
   }
 }
