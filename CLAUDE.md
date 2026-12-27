@@ -13,6 +13,8 @@
 - 改完任何檔案：`npm run stamp && npm test`。沒跑 stamp，手機不會收到新版。
 - 不安裝套件，不加編譯步驟。
 - repo 是公開的：不放姓名、email、護照號碼、訂位代號、訂單編號。
+- 每次換電腦或開新的雲端 session，先執行 `git config core.hooksPath .githooks`，上傳前才會自動檢查。
+- `tests/public.test.js` 擋下東西時，先問使用者，不要自己放寬名單，也不要用 `--no-verify` 跳過。
 - 班次、價格、電話要查到來源才寫，查不到就用 `status: 'todo'`，不要猜。
 - 手機裡存的名稱都以 `naeba-` 開頭。
 - 上傳到 GitHub 就等於發布。推送前先給使用者看過。
