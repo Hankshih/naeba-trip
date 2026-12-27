@@ -3,9 +3,13 @@ import { jpToday, jpTime, pickDay } from './logic.js';
 import { loadWeather } from './weather.js';
 import * as store from './store.js';
 import * as trip from './views/trip.js';
+import * as snow from './views/snow.js';
+import * as move from './views/move.js';
 
 const VIEWS = {
   trip: ['行程', trip],
+  snow: ['雪場', snow],
+  move: ['交通住宿', move],
 };
 
 const $ = s => document.querySelector(s);
