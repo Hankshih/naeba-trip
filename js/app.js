@@ -4,11 +4,13 @@ import { loadWeather } from './weather.js';
 import * as store from './store.js';
 import * as trip from './views/trip.js';
 import * as snow from './views/snow.js';
+import * as map from './views/map.js';
 import * as move from './views/move.js';
 
 const VIEWS = {
   trip: ['行程', trip],
   snow: ['雪場', snow],
+  map: ['地圖', map],
   move: ['交通住宿', move],
 };
 
