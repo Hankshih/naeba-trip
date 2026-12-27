@@ -20,7 +20,7 @@
 - 專案裡不能出現姓名、email、護照號碼、訂位代號、訂單編號。
 - 地圖要顯示「© OpenStreetMap contributors」。
 - 巴士時刻表只放會搭的和後備的班次，附官方連結。
-- 建立 GitHub repo、第一次上傳、授權 GitHub App，三件事各自要 使用者明確同意。
+- 建立 GitHub repo、第一次上傳、授權 GitHub App，三件事各自要使用者明確同意。
 - 專案在 `Han-agent/tools/naeba-trip`，有自己的 git。所有 git 指令都在這個資料夾裡執行，不要在 Han-agent 執行。
 
 ## 檔案分工
@@ -57,7 +57,7 @@
   - `parseAmount(text): number | null`、`toTwd(entry, rate): number`、`sumLedger(list, rate): { total, byDay }`
   - `project(bounds, lat, lon): { x, y }`（0 到 1）、`aspect(bounds): number`、`metres(a, b): number`
 
-- [ ] **Step 1: 建立設定檔**
+- [x] **Step 1: 建立設定檔**
 
 ```json file=package.json
 {
@@ -84,7 +84,7 @@ node_modules/
 .playwright-mcp/
 ```
 
-- [ ] **Step 2: 寫會失敗的測試**
+- [x] **Step 2: 寫會失敗的測試**
 
 ```js file=tests/logic.test.js
 import test from 'node:test';
@@ -156,12 +156,12 @@ test('地圖座標和距離', () => {
 });
 ```
 
-- [ ] **Step 3: 確認測試失敗**
+- [x] **Step 3: 確認測試失敗**
 
 Run: `npm test`
 Expected: FAIL，`Cannot find module .../js/logic.js`
 
-- [ ] **Step 4: 寫計算**
+- [x] **Step 4: 寫計算**
 
 ```js file=js/logic.js
 // 純計算：不碰畫面、不碰網路。瀏覽器和 node 測試共用。
@@ -216,12 +216,12 @@ export function metres(a, b) {
 }
 ```
 
-- [ ] **Step 5: 確認測試通過**
+- [x] **Step 5: 確認測試通過**
 
 Run: `npm test`
 Expected: PASS，9 個測試
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add -A && git commit -m "骨架與計算：日期、班次、記帳、地圖座標"
@@ -246,7 +246,7 @@ git add -A && git commit -m "骨架與計算：日期、班次、記帳、地圖
   - `Item: { time?, when?, end?, at?, kind, what, note?, place?, bus?, status? }`
   - `SKI`、`CONTACTS`、`CHECKLIST`、`MAPS`、`CATS`
 
-- [ ] **Step 1: 寫會失敗的測試**
+- [x] **Step 1: 寫會失敗的測試**
 
 ```js file=tests/data.test.js
 import test from 'node:test';
@@ -325,12 +325,12 @@ test('沒有 email，也沒有像訂位代號的文字', () => {
 });
 ```
 
-- [ ] **Step 2: 確認測試失敗**
+- [x] **Step 2: 確認測試失敗**
 
 Run: `npm test`
 Expected: FAIL，`Cannot find module .../js/data.js`
 
-- [ ] **Step 3: 寫資料**
+- [x] **Step 3: 寫資料**
 
 ```js file=js/data.js
 // 所有行程內容都在這裡。改行程只動這個檔案，改完執行 npm test。
@@ -506,12 +506,12 @@ export const MAPS = {
 };
 ```
 
-- [ ] **Step 4: 確認測試通過**
+- [x] **Step 4: 確認測試通過**
 
 Run: `npm test`
 Expected: PASS，16 個測試
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add -A && git commit -m "行程資料：七天行程、班次、住宿、地點、清單"
@@ -532,7 +532,7 @@ git add -A && git commit -m "行程資料：七天行程、班次、住宿、地
   - `weatherLine(weather, date): string`；`weather` 是 `undefined` 代表讀取中，`null` 代表沒有資料
   - `skyText(code): string`
 
-- [ ] **Step 1: 寫會失敗的測試**
+- [x] **Step 1: 寫會失敗的測試**
 
 ```js file=tests/store.test.js
 import test from 'node:test';
@@ -597,12 +597,12 @@ test('天氣文字', async () => {
 });
 ```
 
-- [ ] **Step 2: 確認測試失敗**
+- [x] **Step 2: 確認測試失敗**
 
 Run: `npm test`
 Expected: FAIL，找不到 `store.js` 和 `weather.js`
 
-- [ ] **Step 3: 寫程式**
+- [x] **Step 3: 寫程式**
 
 ```js file=js/store.js
 // 手機裡的資料。同一個 GitHub 帳號的網頁共用儲存空間，所以名稱都加上 naeba-
@@ -677,12 +677,12 @@ export function weatherLine(w, date) {
 }
 ```
 
-- [ ] **Step 4: 確認測試通過**
+- [x] **Step 4: 確認測試通過**
 
 Run: `npm test`
 Expected: PASS，19 個測試
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add -A && git commit -m "手機儲存和天氣：抓不到時用上次的資料"
@@ -704,7 +704,7 @@ git add -A && git commit -m "手機儲存和天氣：抓不到時用上次的資
   - `ui.js`：`esc(s)`、`tag(status)`、`nav(place)`、`tel(number)`、`md(date)`、`week(date)`、`stamp(ms)`
   - 網址加 `?now=2027-02-20T09:00` 可以假裝是那個時間（日本時間），測試用
 
-- [ ] **Step 1: 寫外殼**
+- [x] **Step 1: 寫外殼**
 
 ```html file=index.html
 <!doctype html>
@@ -733,7 +733,7 @@ git add -A && git commit -m "手機儲存和天氣：抓不到時用上次的資
 </html>
 ```
 
-- [ ] **Step 2: 寫樣式**
+- [x] **Step 2: 寫樣式**
 
 ```css file=css/style.css
 :root {
@@ -824,7 +824,7 @@ form input, form select { display: block; width: 100%; min-height: 44px; padding
 .amt { flex: none; font-variant-numeric: tabular-nums; }
 ```
 
-- [ ] **Step 3: 寫共用零件和分頁切換**
+- [x] **Step 3: 寫共用零件和分頁切換**
 
 ```js file=js/ui.js
 // 各分頁共用的小零件
@@ -909,7 +909,7 @@ refreshWeather();
 setupOffline().catch(() => {});
 ```
 
-- [ ] **Step 4: 寫行程分頁**
+- [x] **Step 4: 寫行程分頁**
 
 ```js file=js/views/trip.js
 import { DAYS, PLACES, STAYS, BUSES, SKI, TRIP } from '../data.js';
@@ -963,7 +963,7 @@ export function render(root, ctx) {
 }
 ```
 
-- [ ] **Step 5: 用瀏覽器檢查**
+- [x] **Step 5: 用瀏覽器檢查**
 
 Run: `npm run preview`，用 iPhone 大小（390×844）打開下面的網址。
 - `http://127.0.0.1:5190/`：停在 2/19，顯示倒數天數
@@ -973,7 +973,7 @@ Run: `npm run preview`，用 iPhone 大小（390×844）打開下面的網址。
 
 Expected: 沒有橫向捲動，console 沒有錯誤（`manifest.webmanifest` 和圖示的 404 到 Task 8 才會消失）
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 npm test && git add -A && git commit -m "行程分頁：打開直接到當天，標出下一件事"
@@ -991,7 +991,7 @@ npm test && git add -A && git commit -m "行程分頁：打開直接到當天，
 - Consumes: `SKI`、`CONTACTS`、`BUSES`、`BUS_PDF`、`STAYS`、`DAYS`、`weatherLine`、`ui.js`
 - Produces: `snow.render`、`move.render`
 
-- [ ] **Step 1: 寫雪場分頁**
+- [x] **Step 1: 寫雪場分頁**
 
 ```js file=js/views/snow.js
 import { SKI, CONTACTS, PLACES, DAYS } from '../data.js';
@@ -1025,7 +1025,7 @@ export function render(root, ctx) {
 }
 ```
 
-- [ ] **Step 2: 寫交通住宿分頁**
+- [x] **Step 2: 寫交通住宿分頁**
 
 ```js file=js/views/move.js
 import { DAYS, STAYS, BUSES, BUS_PDF, PLACES } from '../data.js';
@@ -1052,7 +1052,7 @@ export function render(root) {
 }
 ```
 
-- [ ] **Step 3: 加進分頁**
+- [x] **Step 3: 加進分頁**
 
 `js/app.js`，把 `import * as trip from './views/trip.js';` 那行和 `VIEWS` 改成：
 
@@ -1068,11 +1068,11 @@ const VIEWS = {
 };
 ```
 
-- [ ] **Step 4: 用瀏覽器檢查**
+- [x] **Step 4: 用瀏覽器檢查**
 
 打開 `#snow` 和 `#move`。Expected: 天氣有 7 天資料和更新時間；待確認的項目有紅色標籤；電話按鈕的連結是 `tel:` 開頭；三段住宿都標「暫定」。
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 npm test && git add -A && git commit -m "雪場和交通住宿分頁"
@@ -1091,7 +1091,7 @@ npm test && git add -A && git commit -m "雪場和交通住宿分頁"
 - Consumes: `project`、`aspect`、`metres`、`MAPS`、`PLACES`、`CATS`、`STAYS`
 - Produces: `createMap(box, cfg, pins, onPick): { zoom(f), all(), home(), toggle(cat): boolean }`，`pins` 是加了 `id` 的 `PLACES` 項目
 
-- [ ] **Step 1: 寫地圖引擎**
+- [x] **Step 1: 寫地圖引擎**
 
 ```js file=js/map.js
 import { project, aspect } from './logic.js';
@@ -1227,7 +1227,7 @@ export function createMap(box, cfg, pins, onPick) {
 }
 ```
 
-- [ ] **Step 2: 寫地圖分頁**
+- [x] **Step 2: 寫地圖分頁**
 
 ```js file=js/views/map.js
 import { MAPS, PLACES, CATS, STAYS } from '../data.js';
@@ -1284,7 +1284,7 @@ export function render(root, ctx) {
 }
 ```
 
-- [ ] **Step 3: 加進分頁**
+- [x] **Step 3: 加進分頁**
 
 `js/app.js`，import 加一行，`VIEWS` 改成：
 
@@ -1302,7 +1302,7 @@ const VIEWS = {
 };
 ```
 
-- [ ] **Step 4: 用瀏覽器檢查**
+- [x] **Step 4: 用瀏覽器檢查**
 
 打開 `#map`。Expected:
 - 苗場圖停在小街，圓點落在底圖對應的建築上；「看全部」看得到越後湯澤站
@@ -1311,7 +1311,7 @@ const VIEWS = {
 - 拖曳後放開，不會誤點到圖示
 - 切到東京上野，Kazusaya 和 Villa Fontaine 都在，沒選的飯店不在
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 npm test && git add -A && git commit -m "地圖分頁：拖曳、縮放、分類篩選、距離"
@@ -1329,7 +1329,7 @@ npm test && git add -A && git commit -m "地圖分頁：拖曳、縮放、分類
 - Consumes: `CHECKLIST`、`DAYS`、`TRIP`、`load`、`save`、`isBroken`、`parseAmount`、`toTwd`、`sumLedger`、`esc`
 - Produces: `list.render`。手機裡存三份：`checks: { [group:text]: true }`、`extra: { [group]: string[] }`、`ledger: { id, date, what, amount, cur, cat }[]`，以及 `rate: number`
 
-- [ ] **Step 1: 寫分頁**
+- [x] **Step 1: 寫分頁**
 
 ```js file=js/views/list.js
 import { CHECKLIST, DAYS, TRIP } from '../data.js';
@@ -1441,7 +1441,7 @@ export function render(root, ctx, error, draft) {
 }
 ```
 
-- [ ] **Step 2: 加進分頁，切換時清掉上一頁的事件**
+- [x] **Step 2: 加進分頁，切換時清掉上一頁的事件**
 
 `js/app.js`，import 和 `VIEWS` 改成：
 
@@ -1469,7 +1469,7 @@ const VIEWS = {
   VIEWS[tab][1].render(root, ctx);
 ```
 
-- [ ] **Step 3: 用瀏覽器檢查**
+- [x] **Step 3: 用瀏覽器檢查**
 
 打開 `#list`。Expected:
 - 勾「護照」、重新整理後還是勾著，數字變成 1/11
@@ -1478,7 +1478,7 @@ const VIEWS = {
 - 記 ¥1,000 和 NT$ 90，總計顯示 NT$ 300
 - 切到行程再切回來，每個按鈕都還能用
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 npm test && git add -A && git commit -m "清單記帳分頁：只存在自己的手機"
@@ -1496,7 +1496,7 @@ npm test && git add -A && git commit -m "清單記帳分頁：只存在自己的
 - Consumes: `app.js` 的 `setupOffline`（送出 `'update'` 訊息）
 - Produces: `listed(swText): string[]`、`stampOf(swText): string`；`npm run stamp` 會改寫 `sw.js` 的 `VERSION`
 
-- [ ] **Step 1: 寫會失敗的測試**
+- [x] **Step 1: 寫會失敗的測試**
 
 ```js file=tests/offline.test.js
 import test from 'node:test';
@@ -1527,12 +1527,12 @@ test('主畫面設定指到存在的圖示', () => {
 });
 ```
 
-- [ ] **Step 2: 確認測試失敗**
+- [x] **Step 2: 確認測試失敗**
 
 Run: `npm test`
 Expected: FAIL，找不到 `scripts/stamp.mjs`
 
-- [ ] **Step 3: 寫離線存檔**
+- [x] **Step 3: 寫離線存檔**
 
 ```json file=manifest.webmanifest
 {
@@ -1629,7 +1629,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 }
 ```
 
-- [ ] **Step 4: 做圖示**
+- [x] **Step 4: 做圖示**
 
 在暫存資料夾（不是專案裡）建立 `icon.html`，內容如下，再用 Chrome 截圖。
 
@@ -1649,19 +1649,19 @@ cp "$TMP/icon-512.png" assets/icon-512.png
 sips -z 180 180 assets/icon-512.png --out assets/icon-180.png
 ```
 
-- [ ] **Step 5: 算版本號，確認測試通過**
+- [x] **Step 5: 算版本號，確認測試通過**
 
 Run: `npm run stamp && npm test`
 Expected: 印出 `naeba-` 開頭的版本號；PASS，22 個測試
 
-- [ ] **Step 6: 用瀏覽器檢查離線和更新**
+- [x] **Step 6: 用瀏覽器檢查離線和更新**
 
 1. 打開 `http://127.0.0.1:5190/?sw`，等存檔完成，再重新整理一次。
 2. 關掉預覽伺服器，重新整理。Expected: 五個分頁和兩張地圖都打得開。
 3. 重開伺服器，在 `js/data.js` 改一個字，跑 `npm run stamp`，重新整理。Expected: 出現「有新版本，點一下更新」，按下後看到新的字。
 4. 把那個字改回來，再跑一次 `npm run stamp`。
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 npm test && git add -A && git commit -m "加入主畫面和離線使用，版本號依內容自動計算"
@@ -1675,7 +1675,7 @@ npm test && git add -A && git commit -m "加入主畫面和離線使用，版本
 - Create: `CLAUDE.md`、`README.md`
 - Modify: `Han-agent/vault/20_專案/個人/naeba-trip/README.md`（不在這個 git 裡）
 
-- [ ] **Step 1: 寫給新 session 看的規則**
+- [x] **Step 1: 寫給新 session 看的規則**
 
 ```markdown file=CLAUDE.md
 # 苗場滑雪 App
@@ -1735,19 +1735,19 @@ npm test && git add -A && git commit -m "加入主畫面和離線使用，版本
 班次和價格會變，出發前以官方公告為準。
 ```
 
-- [ ] **Step 2: 總檢查**
+- [x] **Step 2: 總檢查**
 
 Run: `npm run stamp && npm test && git status --short`
 Expected: 22 個測試全過
 
-用 390×844 和 360×640 兩種大小，把五個分頁各看一次：沒有橫向捲動、文字沒有被底部分頁蓋住、console 沒有錯誤。每個分頁截一張圖給 使用者看。
+用 390×844 和 360×640 兩種大小，把五個分頁各看一次：沒有橫向捲動、文字沒有被底部分頁蓋住、console 沒有錯誤。每個分頁截一張圖給使用者看。
 
-- [ ] **Step 3: 確認沒有個資**
+- [x] **Step 3: 確認沒有個資**
 
 Run: `git log --format='%an %ae' | sort -u && grep -rnE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' --include='*' . --exclude-dir=.git`
 Expected: 只有 GitHub 匿名信箱和 Claude 的署名信箱
 
-- [ ] **Step 4: Commit，並更新 Han-agent 的專案頁**
+- [x] **Step 4: Commit，並更新 Han-agent 的專案頁**
 
 ```bash
 git add -A && git commit -m "接手文件"
@@ -1756,9 +1756,9 @@ cd ../.. && python3 scripts/vault/project_md.py set "naeba-trip" --狀態 等待
 
 ---
 
-### Task 10: 上線（每一步都要 使用者先同意）
+### Task 10: 上線（每一步都要使用者先同意）
 
-- [ ] **Step 1: 給 使用者看截圖，問要不要上線。** 沒有明確同意就停在這裡。
+- [ ] **Step 1: 給使用者看截圖，問要不要上線。** 沒有明確同意就停在這裡。
 
 - [ ] **Step 2: 建立公開 repo 並上傳**
 
@@ -1774,6 +1774,6 @@ gh api -X POST repos/{owner}/naeba-trip/pages -f 'source[branch]=main' -f 'sourc
 
 等一兩分鐘後打開網址。Expected: 回應 200，五個分頁正常。
 
-- [ ] **Step 4: 請 使用者在 iPhone 上測**：Safari 加入主畫面，開飛航模式，再打開一次。
+- [ ] **Step 4: 請使用者在 iPhone 上測**：Safari 加入主畫面，開飛航模式，再打開一次。
 
-- [ ] **Step 5: 雲端開發**：說明授權範圍，使用者同意後，由 使用者在 claude.ai/code 授權 GitHub App，只選 `naeba-trip`。用公司的 Windows 開一個 session，確認它讀得到 `CLAUDE.md`。
+- [ ] **Step 5: 雲端開發**：說明授權範圍，使用者同意後，由使用者在 claude.ai/code 授權 GitHub App，只選 `naeba-trip`。用公司的 Windows 開一個 session，確認它讀得到 `CLAUDE.md`。
