@@ -28,6 +28,6 @@
 
 - [x] 五個分頁、離線、主畫面
 - [x] 上線：https://hankshih.github.io/naeba-trip/ （推到 `main` 就會更新）
-- [ ] 線上開發：授權 GitHub App（要使用者先同意，只選這個 repo）
+- [x] 線上開發：授權 GitHub App（要使用者先同意，只選這個 repo）
 - [ ] 在真的 iPhone 上測：加入主畫面、飛航模式
 - [ ] 補資料：設計文件 4.2 的「還缺的資料」
