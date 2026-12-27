@@ -1,0 +1,50 @@
+// 純計算：不碰畫面、不碰網路。瀏覽器和 node 測試共用。
+
+const JST = 9 * 3600e3; // 日本沒有夏令時間
+const shifted = now => new Date(now.getTime() + JST).toISOString();
+export const jpToday = (now = new Date()) => shifted(now).slice(0, 10);
+export const jpTime = (now = new Date()) => shifted(now).slice(11, 16);
+
+export const pickDay = (today, start, end) => (today < start ? start : today > end ? end : today);
+export const daysBetween = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+
+export function tableFor(date, holidays = []) {
+  const d = new Date(date + 'T00:00:00Z').getUTCDay();
+  return d === 0 || d === 6 || holidays.includes(date) ? 'holiday' : 'weekday';
+}
+
+export const laterRuns = (runs, dep) => runs.filter(r => r.dep > dep);
+export const stayOn = (date, stays) => stays.find(s => s.from <= date && date < s.to) || null;
+
+// at 是日本時間，只有在 time 不是日本時間時才需要寫
+export const nextIndex = (items, time) => items.findIndex(i => (i.at || i.time) && (i.at || i.time) >= time);
+
+export function parseAmount(text) {
+  const n = Number(String(text).replace(/[,\s]/g, ''));
+  return Number.isFinite(n) && n > 0 ? n : null;
+}
+export const toTwd = (x, rate) => (x.cur === 'JPY' ? x.amount * rate : x.amount);
+export function sumLedger(list, rate) {
+  const byDay = {};
+  let total = 0;
+  for (const x of list) {
+    const t = toTwd(x, rate);
+    total += t;
+    byDay[x.date] = (byDay[x.date] || 0) + t;
+  }
+  for (const d in byDay) byDay[d] = Math.round(byDay[d]);
+  return { total: Math.round(total), byDay };
+}
+
+const rad = Math.PI / 180;
+const merc = lat => Math.log(Math.tan(Math.PI / 4 + (lat * rad) / 2));
+export const project = (b, lat, lon) => ({
+  x: (lon - b.w) / (b.e - b.w),
+  y: (merc(b.n) - merc(lat)) / (merc(b.n) - merc(b.s)),
+});
+export const aspect = b => (merc(b.n) - merc(b.s)) / ((b.e - b.w) * rad);
+export function metres(a, b) {
+  const h = Math.sin(((b.lat - a.lat) * rad) / 2) ** 2
+    + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(((b.lon - a.lon) * rad) / 2) ** 2;
+  return 2 * 6371000 * Math.asin(Math.sqrt(h));
+}

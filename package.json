@@ -1,0 +1,10 @@
+{
+  "name": "naeba-trip",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "stamp": "node scripts/stamp.mjs",
+    "preview": "python3 -m http.server 5190"
+  }
+}
