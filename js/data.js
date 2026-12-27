@@ -1,0 +1,171 @@
+// 所有行程內容都在這裡。改行程只動這個檔案，改完執行 npm test。
+// status：不寫＝已買、已訂或查過正本；tentative＝暫定；todo＝待確認
+
+export const TRIP = { title: '苗場滑雪', start: '2027-02-19', end: '2027-02-25', rate: 0.21, checked: '2026-12-28' };
+export const HOLIDAYS = ['2027-02-23']; // 平日遇到的日本國定假日，巴士走假日班表
+
+export const CATS = { ski: '雪場', stay: '住宿', rent: '租雪具', eat: '吃飯', spa: '溫泉', bus: '車站、巴士' };
+
+export const PLACES = {
+  slope: { map: 'naeba', cat: 'ski', name: '苗場滑雪場（雪道底）', short: '雪場', lat: 36.7953474, lon: 138.786228, note: '纜車、雪道出發的地方' },
+  dorf: { map: 'naeba', cat: 'ski', minor: true, name: 'ドルフ（官方租借、商店）', short: '官方租借', lat: 36.795102, lon: 138.7850776, note: '官方租借一天 ¥7,500，只收網路預約' },
+  busPrince: { map: 'naeba', cat: 'bus', name: '苗場王子飯店前（巴士站）', short: '王子飯店前', lat: 36.7919947, lon: 138.784672, note: '2/20 在這裡下車，2/24 從這裡上車' },
+  busAsagai: { map: 'naeba', cat: 'bus', name: '浅貝下（巴士站）', short: '浅貝下', lat: 36.7892333, lon: 138.7935072, note: '只有普通車會停' },
+  yuzawa: { map: 'naeba', cat: 'bus', name: '越後湯澤站', short: '越後湯澤站', lat: 36.9359839, lon: 138.8096335, note: '新幹線在這裡下車，站前轉巴士' },
+  kinroku: { map: 'naeba', cat: 'rent', name: '金六イレブン PART.1（本店）', short: '金六', lat: 36.788859, lon: 138.793418, note: '只收現金，要帶證件', tel: '080-4322-3726' },
+  tomiyaRental: { map: 'naeba', cat: 'rent', minor: true, name: 'TOMIYA RENTAL', lat: 36.7953131, lon: 138.7870327, note: '在 Tomiya 旁邊，價格沒查到' },
+  hiuchi: { map: 'naeba', cat: 'spa', minor: true, name: '火打の湯（日帰りセンター）', short: '火打の湯', lat: 36.7956719, lon: 138.7848437, note: '付費泡湯，雪場旁邊' },
+  yukisasa: { map: 'naeba', cat: 'spa', name: '雪ささの湯', short: '雪ささの湯', lat: 36.7887425, lon: 138.795375, note: '日歸溫泉。金六有優惠券' },
+  musashi: { map: 'naeba', cat: 'stay', name: '苗場武藏賓館', short: '武藏', lat: 36.7909285, lon: 138.790294, note: '共用衛浴，不含餐' },
+  yamanoyu: { map: 'naeba', cat: 'stay', name: '苗場 山乃湯', short: '山乃湯', lat: 36.789829, lon: 138.7906465, note: '共用衛浴' },
+  petit: { map: 'naeba', cat: 'stay', name: 'Petit Hotel 雪ッ子荘', short: 'Petit', lat: 36.7906698, lon: 138.7894683, note: '共用衛浴，到店付款' },
+  tomiya: { map: 'naeba', cat: 'stay', name: 'View Resort Inn Tomiya', short: 'Tomiya', lat: 36.7955434, lon: 138.7871115, note: '離雪場最近' },
+  torinojin: { map: 'naeba', cat: 'eat', name: '拉麺酒房 鶏の陣', lat: 36.7942002, lon: 138.7852038, note: '拉麵、居酒屋，近雪場' },
+  mscafe: { map: 'naeba', cat: 'eat', name: 'M’s Cafe', lat: 36.7953896, lon: 138.7861087, note: '咖啡廳，雪場邊' },
+  prince: { map: 'naeba', cat: 'eat', name: '苗場王子飯店內餐廳', lat: 36.7917645, lon: 138.7847504, note: '價格偏高' },
+  kenji: { map: 'naeba', cat: 'eat', name: '焼肉けんじ', lat: 36.7896299, lon: 138.7890971, note: '燒肉' },
+  wasabiya: { map: 'naeba', cat: 'eat', name: 'わさびや', lat: 36.7894069, lon: 138.7896227, note: '餐廳' },
+  kinsen: { map: 'naeba', cat: 'eat', name: '居酒屋きんせん食事処', lat: 36.7900391, lon: 138.7911801, note: '居酒屋，離武藏近' },
+  kotaruko: { map: 'naeba', cat: 'eat', name: '小樽子', lat: 36.7891675, lon: 138.7914905, note: '餐廳' },
+  shirakaba: { map: 'naeba', cat: 'eat', name: '旨味処 しらかば', lat: 36.7884566, lon: 138.7947979, note: '餐廳' },
+  takenoko: { map: 'naeba', cat: 'eat', name: '釜めし 筍', lat: 36.7882028, lon: 138.7952577, note: '居酒屋、釜飯' },
+  toukichi: { map: 'naeba', cat: 'eat', name: '焼肉とうきち', lat: 36.7885261, lon: 138.7939635, note: '燒肉' },
+  wakaki: { map: 'naeba', cat: 'eat', name: '若木食堂', lat: 36.7873602, lon: 138.796231, note: '拉麵、食堂' },
+
+  kazusaya: { map: 'tokyo', cat: 'stay', name: 'Hotel Kazusaya（日本橋）', short: 'Kazusaya', lat: 35.68972, lon: 139.7746, note: '雙床、私人衛浴。離小傳馬町站近' },
+  tosei: { map: 'tokyo', cat: 'stay', name: 'Tosei Hotel Cocone 上野御徒町', short: 'Tosei Cocone', lat: 35.70645, lon: 139.77315, note: '雙床、私人衛浴' },
+  villa: { map: 'tokyo', cat: 'stay', name: 'Villa Fontaine 東京上野御徒町', short: 'Villa Fontaine', lat: 35.7054, lon: 139.7818, note: '雙床、私人衛浴' },
+  lio: { map: 'tokyo', cat: 'stay', name: 'LIO HOTEL 東京日暮里', short: 'LIO', lat: 35.73147, lon: 139.7685, note: '雙床、附陽台' },
+  ueno: { map: 'tokyo', cat: 'bus', name: '上野站', short: '上野', lat: 35.71378, lon: 139.77732, note: '新幹線到越後湯澤從這裡搭' },
+  keisei: { map: 'tokyo', cat: 'bus', name: '京成上野站', short: '京成上野', lat: 35.7109, lon: 139.7735, note: 'Skyliner 終點站' },
+  okachimachi: { map: 'tokyo', cat: 'bus', name: '御徒町站', short: '御徒町', lat: 35.70746, lon: 139.7745, note: 'JR 山手線、京濱東北線' },
+  nippori: { map: 'tokyo', cat: 'bus', name: '日暮里站', short: '日暮里', lat: 35.72806, lon: 139.7708, note: 'Skyliner 停靠' },
+  akihabara: { map: 'tokyo', cat: 'bus', name: '秋葉原站', short: '秋葉原', lat: 35.69834, lon: 139.77312, note: 'JR、日比谷線' },
+  tokyo: { map: 'tokyo', cat: 'bus', name: '東京站', short: '東京', lat: 35.68124, lon: 139.76712, note: '新幹線、JR 各線' },
+  kodenma: { map: 'tokyo', cat: 'bus', name: '小傳馬町站', short: '小傳馬町', lat: 35.69011, lon: 139.77795, note: '日比谷線，離 Kazusaya 最近' },
+};
+
+// 換飯店：把 place 改成上面的代號就好，行程、地圖、交通住宿會一起變
+export const STAYS = [
+  { from: '2027-02-19', to: '2027-02-20', place: 'kazusaya', status: 'tentative' },
+  { from: '2027-02-20', to: '2027-02-24', place: 'musashi', status: 'tentative' },
+  { from: '2027-02-24', to: '2027-02-25', place: 'villa', status: 'tentative' },
+];
+
+// 南越後交通 2026/12/11 改正。只放會搭的和後備的班次
+export const BUSES = {
+  up: {
+    table: 'holiday', from: '越後湯澤站', to: '苗場王子飯店前', fare: 700,
+    runs: [
+      { dep: '13:10', arr: '13:48', type: '普通' },
+      { dep: '13:35', arr: '14:20', type: '急行' },
+      { dep: '14:15', arr: '15:00', type: '急行' },
+      { dep: '14:25', arr: '15:03', type: '普通' },
+    ],
+  },
+  down: {
+    table: 'weekday', from: '苗場王子飯店前', to: '越後湯澤站', fare: 700,
+    runs: [
+      { dep: '14:15', arr: '14:58', type: '普通' },
+      { dep: '16:10', arr: '16:55', type: '急行' },
+      { dep: '16:35', arr: '17:20', type: '急行' },
+      { dep: '16:50', arr: '17:33', type: '普通' },
+    ],
+  },
+};
+export const BUS_PDF = 'https://www.minamiechigo.co.jp/pdf/news/skibus-jikokuhyo.pdf';
+
+export const DAYS = [
+  {
+    date: '2027-02-19', title: '飛東京', area: 'tokyo',
+    items: [
+      { time: '14:25', at: '15:25', end: '18:30', kind: 'flight', what: '酷航 TR874　桃園 → 成田', note: '起飛是台灣時間，抵達是日本時間。照近期班表，要跟訂位紀錄核對', status: 'todo' },
+      { when: '入境後', kind: 'train', what: 'Skyliner　成田 → 京成上野', note: '來回票已買，約 45 分', place: 'keisei' },
+    ],
+  },
+  {
+    date: '2027-02-20', title: '上野到苗場', area: 'naeba',
+    items: [
+      { time: '11:02', end: '12:08', kind: 'train', what: '新幹線 たにがわ 85　上野 → 越後湯澤', note: '自由席 ¥6,160', place: 'ueno' },
+      { time: '12:08', kind: 'food', what: '站前午餐、買零食', place: 'yuzawa' },
+      { time: '13:10', end: '13:48', kind: 'bus', bus: 'up', what: '巴士　越後湯澤 → 苗場', note: '¥700，可以刷卡。車上不能換開大鈔', place: 'yuzawa' },
+      { when: '下午', kind: 'do', what: '金六租雪具', note: '只收現金，要帶證件', place: 'kinroku' },
+    ],
+  },
+  {
+    date: '2027-02-21', title: '滑雪第一天', area: 'naeba', ski: true, note: '週日，人比平日多',
+    items: [{ when: '全天', kind: 'ski', what: '滑雪', place: 'slope' }],
+  },
+  {
+    date: '2027-02-22', title: '滑雪第二天', area: 'naeba', ski: true, note: '平日，三天裡人應該最少',
+    items: [{ when: '全天', kind: 'ski', what: '滑雪', place: 'slope' }],
+  },
+  {
+    date: '2027-02-23', title: '滑雪第三天', area: 'naeba', ski: true, note: '日本國定假日，人比較多',
+    items: [
+      { when: '全天', kind: 'ski', what: '滑雪', place: 'slope' },
+      { when: '滑完', kind: 'do', what: '還雪具、收行李', note: '還的時間要跟金六確認', place: 'kinroku', status: 'todo' },
+    ],
+  },
+  {
+    date: '2027-02-24', title: '苗場回上野', area: 'naeba',
+    items: [
+      { when: '上午', kind: 'ski', what: '想滑的話可以再滑半天', note: '雪票和雪具都要另外加', place: 'slope' },
+      { time: '14:15', end: '14:58', kind: 'bus', bus: 'down', what: '巴士　苗場 → 越後湯澤', note: '¥700，可以刷卡', place: 'busPrince' },
+      { time: '15:12', end: '16:22', kind: 'train', what: '新幹線　越後湯澤 → 上野', place: 'yuzawa' },
+    ],
+  },
+  {
+    date: '2027-02-25', title: '回高雄', area: 'tokyo',
+    items: [
+      { when: '早上', kind: 'train', what: 'Skyliner　京成上野 → 成田', note: '來回票已買。國際線建議提早 2 小時到機場', place: 'keisei' },
+      { time: '13:00', end: '16:40', kind: 'flight', what: '虎航 IT281　成田 → 高雄', note: '起飛是日本時間，抵達是台灣時間。照近期週四班表，要跟訂位紀錄核對', status: 'todo' },
+    ],
+  },
+];
+
+export const SKI = {
+  ticket: { what: 'Mt.Naeba 1 日券 3 張', note: '一天一張，苗場和神樂都能滑。完美行買的，兌換方式出發前確認', status: 'todo' },
+  night: { what: '夜滑', note: '預計開到 2027/3/21，每天幾點到幾點還沒查到', status: 'todo' },
+  gondola: { what: 'ドラゴンドラ（往神樂）', note: '預計開到 2027/3/22。雪票含不含，出發前確認', status: 'todo' },
+  lesson: { date: null, what: '教練課一天', note: '哪一天、找誰還沒決定', status: 'todo' },
+  rental: { place: 'kinroku', what: '金六イレブン', lines: ['單板加雪靴一天 ¥3,500', '安全帽一天 ¥1,500', '雪靴 29 cm 以上一天加 ¥500', '只收現金，要帶證件'] },
+  links: [
+    { name: '雪況、雪道圖', url: 'https://www.princehotels.co.jp/ski/naeba/winter/coursemap/' },
+    { name: '苗場官網', url: 'https://www.princehotels.co.jp/ski/naeba/' },
+    { name: '神樂官網', url: 'https://www.princehotels.co.jp/ski/kagura/' },
+    { name: '金六價目表', url: 'https://kin611.com/rental/price/' },
+  ],
+};
+
+export const CONTACTS = [
+  { name: '救護車、火災', tel: '119' },
+  { name: '警察', tel: '110' },
+  { name: '苗場滑雪場', tel: '025-789-4117', note: '8:00–17:00，夜滑期間到 20:30' },
+  { name: '苗場王子大飯店', tel: '025-789-2211' },
+  { name: '金六イレブン（中文）', tel: '080-4322-3726' },
+  { name: '南越後交通 湯澤營業所', tel: '025-784-3321' },
+  { name: '離雪場最近的診所', status: 'todo' },
+  { name: '旅遊保險', status: 'todo' },
+  { name: '駐日代表處急難救助', status: 'todo' },
+];
+
+export const CHECKLIST = [
+  { id: 'own', name: '自己帶', items: ['護照', '雪衣、雪褲', '手套', '護目鏡', '保暖內層、雪襪', '日圓現金（金六只收現金）', '信用卡', '上網卡或漫遊', '充電器、行動電源', '防曬、護唇膏', '常備藥'] },
+  { id: 'rent', name: '現場租', items: ['雪板', '雪靴', '安全帽'] },
+  { id: 'buy', name: '要買', items: ['暖暖包', '零食（越後湯澤站前）'] },
+];
+
+export const MAPS = {
+  naeba: {
+    title: '苗場', img: 'assets/base_osm.jpg', bounds: { w: 138.745, e: 138.835, s: 36.775, n: 36.965 },
+    detail: { img: 'assets/village_osm.jpg', bounds: { w: 138.7795, e: 138.8015, s: 36.7835, n: 36.7995 } },
+    home: { lat: 36.7922, lon: 138.7903, zoom: 2.5 }, near: 2, eatFrom: 5, max: 16,
+    hubs: ['slope', 'busPrince', 'busAsagai'], always: ['slope', 'busPrince', 'yuzawa'],
+  },
+  tokyo: {
+    title: '東京上野', img: 'assets/tokyo_osm.jpg', bounds: { w: 139.748, e: 139.798, s: 35.672, n: 35.74 },
+    home: { lat: 35.7018, lon: 139.778, zoom: 0.74 }, near: 0, eatFrom: 0, max: 6,
+    hubs: ['ueno', 'keisei', 'nippori'], always: [],
+  },
+};

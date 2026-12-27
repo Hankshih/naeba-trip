@@ -1,0 +1,74 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { TRIP, HOLIDAYS, PLACES, STAYS, BUSES, DAYS, SKI, CONTACTS, CHECKLIST, MAPS, CATS } from '../js/data.js';
+import { tableFor, daysBetween, project } from '../js/logic.js';
+
+const STATUS = [undefined, 'confirmed', 'tentative', 'todo'];
+const HHMM = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+test('每一天都有，沒有跳號', () => {
+  assert.equal(DAYS.length, daysBetween(TRIP.start, TRIP.end) + 1);
+  DAYS.forEach((d, i) => assert.equal(daysBetween(TRIP.start, d.date), i));
+});
+
+test('每一項都有內容，時間格式正確且照順序', () => {
+  for (const d of DAYS) {
+    let last = '';
+    for (const it of d.items) {
+      assert.ok(it.what && it.kind, `${d.date} 缺 what 或 kind`);
+      assert.ok(it.time || it.when, `${d.date} ${it.what} 缺時間`);
+      assert.ok(STATUS.includes(it.status), `${it.what} 狀態寫錯`);
+      for (const k of ['time', 'end', 'at']) if (it[k]) assert.match(it[k], HHMM);
+      if (it.place) assert.ok(PLACES[it.place], `找不到地點 ${it.place}`);
+      if (it.time) { assert.ok(it.time >= last, `${d.date} ${it.what} 順序不對`); last = it.time; }
+    }
+  }
+});
+
+test('每晚都有住的地方，前後接得上', () => {
+  assert.equal(STAYS[0].from, TRIP.start);
+  assert.equal(STAYS.at(-1).to, TRIP.end);
+  STAYS.forEach((s, i) => {
+    assert.equal(PLACES[s.place]?.cat, 'stay', `${s.place} 不是住宿`);
+    if (i) assert.equal(s.from, STAYS[i - 1].to);
+  });
+});
+
+test('巴士用對平日或假日班表，要搭的那班真的存在', () => {
+  let n = 0;
+  for (const d of DAYS) for (const it of d.items.filter(i => i.bus)) {
+    n++;
+    const b = BUSES[it.bus];
+    assert.equal(b.table, tableFor(d.date, HOLIDAYS), `${d.date} 班表類型不對`);
+    const run = b.runs.find(r => r.dep === it.time);
+    assert.equal(run?.arr, it.end, `${d.date} ${it.time} 這班對不上`);
+  }
+  assert.equal(n, 2);
+  for (const b of Object.values(BUSES)) b.runs.forEach((r, i) => {
+    assert.ok(r.dep < r.arr);
+    if (i) assert.ok(r.dep > b.runs[i - 1].dep);
+  });
+});
+
+test('地點都在地圖範圍內，分類存在', () => {
+  for (const [id, p] of Object.entries(PLACES)) {
+    const { x, y } = project(MAPS[p.map].bounds, p.lat, p.lon);
+    assert.ok(x > 0 && x < 1 && y > 0 && y < 1, `${id} 超出地圖`);
+    assert.ok(CATS[p.cat], `${id} 分類不存在`);
+  }
+  for (const m of Object.values(MAPS)) for (const id of [...m.hubs, ...m.always]) assert.ok(PLACES[id], id);
+});
+
+test('聯絡方式有電話，沒有的要標待確認', () => {
+  for (const c of CONTACTS) assert.ok(c.tel || c.status === 'todo', c.name);
+  assert.ok(SKI.links.every(l => l.url.startsWith('https://')));
+  assert.ok(CHECKLIST.every(g => g.items.length && new Set(g.items).size === g.items.length));
+});
+
+test('沒有 email，也沒有像訂位代號的文字', () => {
+  const src = readFileSync(new URL('../js/data.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(src, /[\w.+-]+@[\w-]+\.\w+/);
+  const codes = (src.match(/\b[A-Z0-9]{6}\b/g) || []).filter(s => /[A-Z]/.test(s) && /\d/.test(s));
+  assert.deepEqual(codes, []);
+});
