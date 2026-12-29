@@ -1,5 +1,5 @@
 // 離線存檔。VERSION 由 npm run stamp 依內容算出來，不要手動改
-const VERSION = 'naeba-c12c636c4f';
+const VERSION = 'naeba-7de8ad94d2';
 const FILES = [
   './',
   'index.html',
@@ -20,16 +20,15 @@ const FILES = [
   'js/views/papers.js',
   'js/views/snow.js',
   'js/views/trip.js',
-  'assets/base_map.jpg',
+  'assets/base_osm.jpg',
   'assets/hero-list.jpg',
   'assets/hero-move.jpg',
   'assets/hero-snow.jpg',
   'assets/hero-trip.jpg',
   'assets/icon-180.png',
   'assets/icon-512.png',
-  'assets/title-map.png',
-  'assets/tokyo_map.jpg',
-  'assets/village_map.jpg',
+  'assets/tokyo_osm.jpg',
+  'assets/village_osm.jpg',
 ];
 
 self.addEventListener('install', e => {

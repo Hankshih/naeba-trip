@@ -93,31 +93,30 @@ main > .err, .err { color: var(--red-text); font-weight: 700; font-size: 15px; }
 .seg { display: flex; border-bottom: 1px solid var(--ink); }
 .seg button, .seg a { flex: 1; min-height: 52px; display: flex; align-items: center; justify-content: center; border: 0; background: none; font-size: 19px; font-weight: 500; text-decoration: none; }
 .seg [aria-pressed=true], .seg [aria-current] { background: var(--ink); color: var(--paper); }
-.mapwrap { position: relative; padding-top: env(safe-area-inset-top); background: var(--paper); border-bottom: 6px solid var(--ink); }
-.mapbox { position: relative; height: min(56vh, 460px); overflow: hidden; touch-action: none; }
-.maptitle { position: absolute; right: 14px; top: calc(env(safe-area-inset-top) + 14px); width: 164px; pointer-events: none; transition: opacity .25s; }
-.moved .maptitle { opacity: 0; }
+/* 地圖用原本的顏色，要看得清楚；圖釘顏色分種類 */
+.c-ski { --c: #1F6F93; } .c-stay { --c: #C92F1C; } .c-rent { --c: #2F4A5A; } .c-eat { --c: #A85F0C; } .c-spa { --c: #6B5A9E; } .c-bus { --c: #1B2E63; }
+.mapwrap { padding-top: env(safe-area-inset-top); }
+.mapbox { position: relative; height: min(60vh, 560px); overflow: hidden; touch-action: none; background: #F2EFE9; }
 .mapin { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
 .mapin img { position: absolute; user-select: none; -webkit-user-drag: none; }
-.tools { position: absolute; bottom: 14px; display: flex; background: var(--paper); border: 2px solid var(--ink); }
-.tools.l { left: 14px; } .tools.r { right: 14px; }
-.tools button { min-width: 44px; height: 44px; padding: 0 12px; border: 0; background: none; font-size: 15px; font-weight: 700; }
-.tools.r button { padding: 0; font-size: 24px; line-height: 1; font-weight: 400; }
-.tools button + button { border-left: 2px solid var(--ink); }
-.pin { position: absolute; width: 36px; height: 36px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: center; z-index: 2; transform: translate(-50%, -50%) translate(var(--dx, 0px), var(--dy, 0px)) scale(var(--k, 1)); }
-.pin i, .no { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--paper); font: 17px/28px var(--num); text-align: center; }
-.pin i { box-shadow: 0 0 0 2px var(--paper); }
+.tools { display: flex; border: solid var(--ink); border-width: 2px 0; }
+.tools button { flex: 1; height: 48px; padding: 0; border: 0; background: none; font-size: 16px; font-weight: 700; }
+.tools button + button { border-left: 1px solid var(--ink); }
+.tools [data-z] { font-size: 26px; line-height: 1; font-weight: 400; }
+.pin { position: absolute; width: 36px; height: 36px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: center; z-index: 2; transform: translate(-50%, -50%) scale(var(--k, 1)); }
+.pin i, .no { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--c); color: #fff; font: 17px/28px var(--num); text-align: center; }
+.pin i { box-shadow: 0 0 0 2px #fff, 0 1px 5px rgba(0, 0, 0, .45); }
+.pin span { position: absolute; top: 50%; margin-top: -10px; padding: 0 5px; background: #fff; box-shadow: 0 0 0 1px rgba(27, 46, 99, .35); color: #14234D; font-size: 13px; line-height: 20px; font-weight: 700; white-space: nowrap; pointer-events: none; }
+.pin span.right { left: 100%; } .pin span.left { right: 100%; }
+.pin span.off { visibility: hidden; left: 0; }
 .pin[aria-pressed=true] { z-index: 3; }
-.pin[aria-pressed=true] i { width: 34px; height: 34px; font-size: 20px; line-height: 34px; background: var(--red); }
+.pin[aria-pressed=true] i { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--red); }
 .pin.c-eat { width: 24px; height: 24px; z-index: 1; }
-.pin.c-eat i, .no.dot { width: 12px; height: 12px; margin: 0; border: 2px solid var(--ink); background: var(--yellow); box-shadow: none; }
+.pin.c-eat i, .no.dot { width: 12px; height: 12px; background: var(--c); }
 .pin.c-eat[aria-pressed=true] { z-index: 3; }
-.pin.c-eat[aria-pressed=true] i { width: 20px; height: 20px; background: var(--red); }
 .no { margin-top: 1px; }
-.no.dot { margin: 9px 8px; }
+.no.dot { --c: #A85F0C; margin: 9px 8px; }
 .pick { background: var(--yellow); border-bottom: 1px solid var(--ink); }
-.pick .no { background: var(--red); }
-.pick .no.dot { background: var(--red); }
 .pick .row { border-top: 0; }
 .dist { display: flex; justify-content: space-between; gap: 12px; margin: 0 20px; padding: 8px 0 12px; border-top: 1px solid var(--ink); font-size: 14px; line-height: 20px; }
 .dist b { display: block; }
