@@ -1,4 +1,5 @@
 import { project, aspect } from './logic.js';
+import { icon, iconOf } from './icons.js';
 
 const W = 1000;
 
@@ -33,7 +34,7 @@ export function createMap(box, cfg, pins, onPick) {
     b.setAttribute('aria-label', p.name);
     b.setAttribute('aria-pressed', 'false');
     const dot = document.createElement('i');
-    if (p.no) dot.textContent = p.no;
+    dot.innerHTML = icon(iconOf(p));
     const text = document.createElement('span');
     text.textContent = p.short || p.name;
     b.append(dot, text);
@@ -63,15 +64,24 @@ export function createMap(box, cfg, pins, onPick) {
     label();
   }
   // 地點旁邊寫名字。從重要的開始放，右邊放不下就放左邊，會蓋到別人就先不寫，放大後自然會出現
-  const rank = p => (p.id === picked ? 0 : cfg.always.includes(p.id) ? 1 : p.cat === 'eat' ? 4 : p.minor ? 3 : 2);
+  const rank = p => (p.id === picked ? 0 : cfg.always.includes(p.id) ? 1 : p.planned ? 2 : p.cat === 'eat' ? 5 : p.minor ? 4 : 3);
   function label() {
     const vw = box.clientWidth, vh = box.clientHeight;
-    const near = marks.filter(m => !m.b.hidden).map(m => ({ m, x: tx + m.at.x * W * s, y: ty + m.at.y * H * s, r: m.p.no ? 14 : 7 }));
+    const near = marks.filter(m => !m.b.hidden).map(m => ({ m, x: tx + m.at.x * W * s, y: ty + m.at.y * H * s, r: m.p.id === picked ? 25 : m.p.cat === 'eat' ? 12 : 15 }))
+      .sort((a, b) => rank(a.m.p) - rank(b.m.p));
+    // 圖示會擠在一起時，比較不重要的先縮成小點，放大後再變回圖示
+    const full = [];
+    for (const n of near) {
+      const small = n.m.p.id !== picked && full.some(o => Math.hypot(o.x - n.x, o.y - n.y) < o.r + n.r - 1);
+      n.m.b.classList.toggle('small', small);
+      if (small) n.r = 6;
+      else full.push(n);
+    }
     const taken = near.map(({ m, x, y, r }) => ({ m, l: x - r, t: y - r, r: x + r, b: y + r }));
     const free = (a, m) => a.l >= 2 && a.r <= vw - 2 && taken.every(o => o.m === m || a.r < o.l || a.l > o.r || a.b < o.t || a.t > o.b);
-    for (const { m, x, y, r } of near.sort((a, b) => rank(a.m.p) - rank(b.m.p))) {
+    for (const { m, x, y, r } of near) {
       m.text.className = 'off';
-      if (x < 0 || y < 0 || x > vw || y > vh || (m.p.cat === 'eat' && m.p.id !== picked && s < cfg.minorFrom)) continue;
+      if (x < 0 || y < 0 || x > vw || y > vh || r === 6 || (m.p.cat === 'eat' && m.p.id !== picked && s < cfg.minorFrom)) continue;
       const w = m.text.offsetWidth, gap = r + 4;
       const spots = { right: { l: x + gap, r: x + gap + w }, left: { l: x - gap - w, r: x - gap } };
       for (const [side, h] of Object.entries(spots)) {

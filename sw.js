@@ -1,5 +1,5 @@
 // 離線存檔。VERSION 由 npm run stamp 依內容算出來，不要手動改
-const VERSION = 'naeba-7de8ad94d2';
+const VERSION = 'naeba-ce34544ef8';
 const FILES = [
   './',
   'index.html',
@@ -7,6 +7,7 @@ const FILES = [
   'css/style.css',
   'js/app.js',
   'js/data.js',
+  'js/icons.js',
   'js/logic.js',
   'js/map.js',
   'js/photos.js',
