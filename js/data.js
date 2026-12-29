@@ -158,14 +158,14 @@ export const CHECKLIST = [
 
 export const MAPS = {
   naeba: {
-    title: '苗場', img: 'assets/base_osm.jpg', bounds: { w: 138.745, e: 138.835, s: 36.775, n: 36.965 },
-    detail: { img: 'assets/village_osm.jpg', bounds: { w: 138.7795, e: 138.8015, s: 36.7835, n: 36.7995 } },
-    home: { lat: 36.7922, lon: 138.7903, zoom: 2.5 }, near: 2, eatFrom: 5, max: 16,
+    title: '苗場', img: 'assets/base_map.jpg', bounds: { w: 138.745, e: 138.835, s: 36.775, n: 36.965 },
+    detail: { img: 'assets/village_map.jpg', bounds: { w: 138.7795, e: 138.8015, s: 36.7835, n: 36.7995 } },
+    home: { lat: 36.7917, lon: 138.7903, zoom: 2.06 }, near: 1.6, minorFrom: 5, max: 16,
     hubs: ['slope', 'busPrince', 'busAsagai'], always: ['slope', 'busPrince', 'yuzawa'],
   },
   tokyo: {
-    title: '東京上野', img: 'assets/tokyo_osm.jpg', bounds: { w: 139.748, e: 139.798, s: 35.672, n: 35.74 },
-    home: { lat: 35.7018, lon: 139.778, zoom: 0.74 }, near: 0, eatFrom: 0, max: 6,
+    title: '東京上野', img: 'assets/tokyo_map.jpg', bounds: { w: 139.748, e: 139.798, s: 35.672, n: 35.74 },
+    home: { lat: 35.6995, lon: 139.777, zoom: 0.6 }, near: 0, minorFrom: 0, max: 6,
     hubs: ['ueno', 'keisei', 'nippori'], always: [],
   },
 };

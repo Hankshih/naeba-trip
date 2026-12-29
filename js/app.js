@@ -2,6 +2,7 @@ import { TRIP } from './data.js';
 import { jpToday, jpTime, pickDay } from './logic.js';
 import { loadWeather } from './weather.js';
 import * as store from './store.js';
+import { SKY } from './ui.js';
 import * as trip from './views/trip.js';
 import * as snow from './views/snow.js';
 import * as map from './views/map.js';
@@ -34,6 +35,7 @@ function show() {
     .map(([id, [name]]) => `<a href="#${id}"${id === tab ? ' aria-current="page"' : ''}>${name}</a>`).join('');
   const root = $('#main');
   root.onclick = root.onchange = root.onsubmit = null;
+  document.querySelector('meta[name=theme-color]').content = SKY[tab];
   VIEWS[tab][1].render(root, ctx);
 }
 addEventListener('hashchange', () => { show(); scrollTo(0, 0); });

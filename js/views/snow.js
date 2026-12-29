@@ -1,29 +1,38 @@
 import { SKI, CONTACTS, PLACES, DAYS } from '../data.js';
 import { weatherLine } from '../weather.js';
-import { tag, nav, tel, md, week, stamp } from '../ui.js';
+import { tag, nav, tel, md, week, stamp, hero, head } from '../ui.js';
 
 const info = x => `<div class="row"><div class="what"><b>${x.what}</b>${tag(x.status)}<p>${x.note}</p></div></div>`;
+// 「單板加雪靴一天 ¥3,500」拆成左邊名稱、右邊價格；沒有價格的是提醒
+const PRICE = /^(.*) (¥[\d,]+)$/;
 
 function weather(w) {
-  if (!w) return `<p>${weatherLine(w, '')}</p>`;
+  if (!w) return `<div class="row"><div class="what"><b>${weatherLine(w, '')}</b></div></div>`;
   // 預報涵蓋旅程就只列旅程那幾天，否則列最近 7 天
   const trip = new Set(DAYS.map(d => d.date));
   const mine = w.days.filter(d => trip.has(d.date));
   const list = mine.length ? mine : w.days.slice(0, 7);
-  return `<div class="card">${list.map(d => `<div class="row tight"><div class="when">${md(d.date)} ${week(d.date)}</div><div class="what">${weatherLine(w, d.date).split('　').map(t => `<span class="nb">${t}</span>`).join('<wbr>')}</div></div>`).join('')}</div>
-    <p class="fine">${w.live ? '' : '現在抓不到新的，這是上次的資料。'}更新時間 ${stamp(w.at)}。這是山腳的預報估計，不是雪場公告的雪況。資料：Open-Meteo</p>`;
+  return `<div class="card">${list.map(d => `<div class="row"><div class="when sm">${md(d.date)}<small>星期${week(d.date)}</small></div><div class="what">${weatherLine(w, d.date).split('　').map((t, i) => (i ? `<span class="nb">${t}</span>` : `<b>${t}</b><br>`)).join('<wbr>')}</div></div>`).join('')}</div>
+    <p class="fine">${mine.length ? '' : '出發前 16 天才有旅行那幾天的預報，先列最近 7 天。'}${w.live ? '' : '現在抓不到新的，這是上次的資料。'}更新時間 ${stamp(w.at)}。這是山腳的預報估計，不是雪場公告的雪況。資料：Open-Meteo</p>`;
 }
 
 export function render(root, ctx) {
   const shop = PLACES[SKI.rental.place];
   const lesson = SKI.lesson.date ? { ...SKI.lesson, what: `${SKI.lesson.what}（${md(SKI.lesson.date)}）` } : SKI.lesson;
+  const lines = SKI.rental.lines.map(l => l.match(PRICE) || l);
+  const sos = CONTACTS.filter(c => c.tel && c.tel.length <= 3);
+  const open = CONTACTS.filter(c => !c.tel);
   root.innerHTML = `
-    <h1>雪場</h1>
-    <div class="btns">${SKI.links.map(l => `<a class="btn" href="${l.url}" target="_blank" rel="noopener">${l.name}</a>`).join('')}</div>
-    <h2>天氣</h2>${weather(ctx.weather)}
-    <h2>滑雪</h2><div class="card">${[SKI.ticket, lesson, SKI.night, SKI.gondola].map(info).join('')}</div>
-    <h2>租雪具</h2>
-    <div class="card"><div class="row"><div class="what"><b>${SKI.rental.what}</b>${SKI.rental.lines.map(l => `<p>${l}</p>`).join('')}<div class="btns">${tel(shop.tel)}${nav(shop)}</div></div></div></div>
-    <h2>緊急聯絡</h2>
-    <div class="card">${CONTACTS.map(c => `<div class="row"><div class="what"><b>${c.name}</b>${tag(c.status)}${c.note ? `<p>${c.note}</p>` : ''}</div>${c.tel ? tel(c.tel) : ''}</div>`).join('')}</div>`;
+    ${hero('snow', '雪場')}
+    <nav class="btns links" aria-label="官方網站">${SKI.links.map(l => `<a class="btn" href="${l.url}" target="_blank" rel="noopener">${l.name}</a>`).join('')}</nav>
+    ${head('天氣')}${weather(ctx.weather)}
+    ${head('滑雪')}<div class="card">${[SKI.ticket, lesson, SKI.night, SKI.gondola].map(info).join('')}</div>
+    ${head('租雪具', nav(shop))}
+    <div class="row"><div class="what"><b>${SKI.rental.what}</b></div>${tel(shop.tel)}</div>
+    ${lines.filter(Array.isArray).map(m => `<div class="price"><span>${m[1]}</span><b>${m[2]}</b></div>`).join('')}
+    ${lines.filter(l => !Array.isArray(l)).map(l => `<p class="band">${l}</p>`).join('')}
+    ${head('緊急聯絡')}
+    <div class="sos">${sos.map(c => `<a href="tel:${c.tel}">${c.name}<b>${c.tel}</b></a>`).join('')}</div>
+    ${CONTACTS.filter(c => c.tel && !sos.includes(c)).map(c => `<div class="row"><div class="what"><b>${c.name}</b>${tag(c.status)}${c.note ? `<p>${c.note}</p>` : ''}</div>${tel(c.tel)}</div>`).join('')}
+    ${open.length ? `<div class="row"><div class="what"><b>${open.map(c => c.name).join('、')}</b>${tag('todo')}</div></div>` : ''}`;
 }
