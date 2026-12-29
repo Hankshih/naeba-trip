@@ -34,12 +34,14 @@ export function createMap(box, cfg, pins, onPick) {
     b.setAttribute('aria-pressed', 'false');
     const dot = document.createElement('i');
     if (p.no) dot.textContent = p.no;
-    b.append(dot);
+    const text = document.createElement('span');
+    text.textContent = p.short || p.name;
+    b.append(dot, text);
     b.onclick = () => {
       if (!moved) pick(p.id);
     };
     inner.append(b);
-    return { p, b, at };
+    return { p, b, at, text };
   });
   box.replaceChildren(inner);
 
@@ -58,25 +60,28 @@ export function createMap(box, cfg, pins, onPick) {
       b.hidden = !visible(p);
       b.setAttribute('aria-pressed', String(p.id === picked));
     }
-    spread();
+    label();
   }
-  // 編號疊在一起會點不到，推開到剛好不重疊（螢幕上相隔 30px）
-  function spread() {
-    const near = marks.filter(m => m.p.no && !m.b.hidden).map(m => ({ m, x: m.at.x * W * s, y: m.at.y * H * s }));
-    const from = near.map(n => [n.x, n.y]);
-    for (let round = 0; round < 12; round++) {
-      for (const [i, a] of near.entries()) for (const b of near.slice(i + 1)) {
-        const dx = b.x - a.x || 0.1, dy = b.y - a.y, d = Math.hypot(dx, dy);
-        if (d >= 30) continue;
-        const push = (30 - d) / 2 / d;
-        a.x -= dx * push; a.y -= dy * push;
-        b.x += dx * push; b.y += dy * push;
+  // 地點旁邊寫名字。從重要的開始放，右邊放不下就放左邊，會蓋到別人就先不寫，放大後自然會出現
+  const rank = p => (p.id === picked ? 0 : cfg.always.includes(p.id) ? 1 : p.cat === 'eat' ? 4 : p.minor ? 3 : 2);
+  function label() {
+    const vw = box.clientWidth, vh = box.clientHeight;
+    const near = marks.filter(m => !m.b.hidden).map(m => ({ m, x: tx + m.at.x * W * s, y: ty + m.at.y * H * s, r: m.p.no ? 14 : 7 }));
+    const taken = near.map(({ m, x, y, r }) => ({ m, l: x - r, t: y - r, r: x + r, b: y + r }));
+    const free = (a, m) => a.l >= 2 && a.r <= vw - 2 && taken.every(o => o.m === m || a.r < o.l || a.l > o.r || a.b < o.t || a.t > o.b);
+    for (const { m, x, y, r } of near.sort((a, b) => rank(a.m.p) - rank(b.m.p))) {
+      m.text.className = 'off';
+      if (x < 0 || y < 0 || x > vw || y > vh || (m.p.cat === 'eat' && m.p.id !== picked && s < cfg.minorFrom)) continue;
+      const w = m.text.offsetWidth, gap = r + 4;
+      const spots = { right: { l: x + gap, r: x + gap + w }, left: { l: x - gap - w, r: x - gap } };
+      for (const [side, h] of Object.entries(spots)) {
+        const a = { ...h, t: y - 10, b: y + 10 };
+        if (!free(a, m)) continue;
+        m.text.className = side;
+        taken.push(a);
+        break;
       }
     }
-    near.forEach(({ m, x, y }, i) => {
-      m.b.style.setProperty('--dx', (x - from[i][0]) / s + 'px');
-      m.b.style.setProperty('--dy', (y - from[i][1]) / s + 'px');
-    });
   }
   // 選一個地點；center 會把它移到中間，從下面清單點的時候用
   function pick(id, center = false) {
@@ -84,7 +89,7 @@ export function createMap(box, cfg, pins, onPick) {
     if (!m) return;
     picked = id;
     if (center) {
-      s = Math.max(s, cfg.home.zoom);
+      s = Math.max(s, cfg.pickZoom);
       tx = box.clientWidth / 2 - m.at.x * W * s;
       ty = box.clientHeight / 2 - m.at.y * H * s;
     }
@@ -111,10 +116,11 @@ export function createMap(box, cfg, pins, onPick) {
   let start = null, pinch = null;
   const local = e => { const r = box.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
   const gap = ([a, b]) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  const mid = ([a, b]) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
   const begin = () => {
     const f = [...fingers.values()];
     start = f.length === 1 ? { at: f[0], tx, ty } : null;
-    pinch = f.length === 2 ? gap(f) : null;
+    pinch = f.length === 2 ? { d: gap(f), mid: mid(f) } : null;
   };
   box.addEventListener('pointerdown', e => {
     if (!fingers.size) moved = false;
@@ -127,9 +133,12 @@ export function createMap(box, cfg, pins, onPick) {
     const f = [...fingers.values()];
     if (pinch) {
       moved = true;
-      const d = gap(f);
-      zoomAt(d / pinch, (f[0][0] + f[1][0]) / 2, (f[0][1] + f[1][1]) / 2);
-      pinch = d;
+      const d = gap(f), m = mid(f);
+      // 兩指可以一邊縮放、一邊移動
+      tx += m[0] - pinch.mid[0];
+      ty += m[1] - pinch.mid[1];
+      zoomAt(d / pinch.d, ...m);
+      pinch = { d, mid: m };
     } else if (start) {
       const dx = f[0][0] - start.at[0], dy = f[0][1] - start.at[1];
       if (!moved && Math.hypot(dx, dy) < 6) return;
@@ -139,6 +148,14 @@ export function createMap(box, cfg, pins, onPick) {
       ty = start.ty + dy;
       apply();
     }
+  });
+  // 連點兩下放大
+  let last = { t: 0 };
+  box.addEventListener('pointerup', e => {
+    if (moved || fingers.size !== 1 || e.target.closest('.pin')) return;
+    const [x, y] = local(e);
+    if (e.timeStamp - last.t < 300 && Math.hypot(x - last.x, y - last.y) < 30) { zoomAt(2, x, y); last = { t: 0 }; }
+    else last = { t: e.timeStamp, x, y };
   });
   const end = e => { fingers.delete(e.pointerId); begin(); };
   for (const t of ['pointerup', 'pointercancel', 'pointerleave']) box.addEventListener(t, end);
