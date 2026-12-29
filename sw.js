@@ -1,5 +1,5 @@
 // 離線存檔。VERSION 由 npm run stamp 依內容算出來，不要手動改
-const VERSION = 'naeba-3df9162bab';
+const VERSION = 'naeba-c12c636c4f';
 const FILES = [
   './',
   'index.html',

@@ -185,6 +185,9 @@ export const PHRASES = [
   ] },
 ];
 
+// Claude 的即時翻譯不能嵌進網頁，只能開 Claude 並帶入這句話：請開啟即時翻譯，幫我和說日文的人對話。我說中文。
+export const TALK = 'https://claude.ai/new?q=%E8%AB%8B%E9%96%8B%E5%95%9F%E5%8D%B3%E6%99%82%E7%BF%BB%E8%AD%AF%EF%BC%8C%E5%B9%AB%E6%88%91%E5%92%8C%E8%AA%AA%E6%97%A5%E6%96%87%E7%9A%84%E4%BA%BA%E5%B0%8D%E8%A9%B1%E3%80%82%E6%88%91%E8%AA%AA%E4%B8%AD%E6%96%87%E3%80%82';
+
 export const CHECKLIST = [
   { id: 'own', name: '自己帶', items: ['護照', '雪衣、雪褲', '手套', '護目鏡', '保暖內層、雪襪', '日圓現金（金六只收現金）', '信用卡', '上網卡或漫遊', '充電器、行動電源', '防曬、護唇膏', '常備藥'] },
   { id: 'rent', name: '現場租', items: ['雪板', '雪靴', '安全帽'] },
