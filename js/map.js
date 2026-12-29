@@ -32,25 +32,19 @@ export function createMap(box, cfg, pins, onPick) {
     b.style.top = at.y * 100 + '%';
     b.setAttribute('aria-label', p.name);
     b.setAttribute('aria-pressed', 'false');
-    b.append(document.createElement('i'));
-    if (p.short) {
-      const t = document.createElement('span');
-      t.textContent = p.short;
-      b.append(t);
-    }
+    const dot = document.createElement('i');
+    if (p.no) dot.textContent = p.no;
+    b.append(dot);
     b.onclick = () => {
-      if (moved) return;
-      picked = p.id;
-      apply();
-      onPick(p);
+      if (!moved) pick(p.id);
     };
     inner.append(b);
-    return { p, b };
+    return { p, b, at };
   });
   box.replaceChildren(inner);
 
-  // 縮得很小時只留主要地點，餐廳和次要地點（minor）放大一點才出現
-  const visible = p => !off.has(p.cat) && (p.id === picked || cfg.always.includes(p.id) || (s >= cfg.near && ((p.cat !== 'eat' && !p.minor) || s >= cfg.eatFrom)));
+  // 縮得很小時只留主要地點，次要地點（minor）放大一點才出現
+  const visible = p => !off.has(p.cat) && (p.id === picked || cfg.always.includes(p.id) || (s >= cfg.near && (!p.minor || s >= cfg.minorFrom)));
   const clamp = (t, size, view) => (size <= view ? (view - size) / 2 : Math.min(0, Math.max(view - size, t)));
 
   function apply() {
@@ -64,6 +58,38 @@ export function createMap(box, cfg, pins, onPick) {
       b.hidden = !visible(p);
       b.setAttribute('aria-pressed', String(p.id === picked));
     }
+    spread();
+  }
+  // 編號疊在一起會點不到，推開到剛好不重疊（螢幕上相隔 30px）
+  function spread() {
+    const near = marks.filter(m => m.p.no && !m.b.hidden).map(m => ({ m, x: m.at.x * W * s, y: m.at.y * H * s }));
+    const from = near.map(n => [n.x, n.y]);
+    for (let round = 0; round < 12; round++) {
+      for (const [i, a] of near.entries()) for (const b of near.slice(i + 1)) {
+        const dx = b.x - a.x || 0.1, dy = b.y - a.y, d = Math.hypot(dx, dy);
+        if (d >= 30) continue;
+        const push = (30 - d) / 2 / d;
+        a.x -= dx * push; a.y -= dy * push;
+        b.x += dx * push; b.y += dy * push;
+      }
+    }
+    near.forEach(({ m, x, y }, i) => {
+      m.b.style.setProperty('--dx', (x - from[i][0]) / s + 'px');
+      m.b.style.setProperty('--dy', (y - from[i][1]) / s + 'px');
+    });
+  }
+  // 選一個地點；center 會把它移到中間，從下面清單點的時候用
+  function pick(id, center = false) {
+    const m = marks.find(x => x.p.id === id);
+    if (!m) return;
+    picked = id;
+    if (center) {
+      s = Math.max(s, cfg.home.zoom);
+      tx = box.clientWidth / 2 - m.at.x * W * s;
+      ty = box.clientHeight / 2 - m.at.y * H * s;
+    }
+    apply();
+    onPick(m.p);
   }
   function zoomAt(f, x, y) {
     const before = s;
@@ -123,7 +149,7 @@ export function createMap(box, cfg, pins, onPick) {
 
   home();
   return {
-    home,
+    home, pick,
     zoom: f => zoomAt(f, box.clientWidth / 2, box.clientHeight / 2),
     all() { s = 0; apply(); },
     toggle(cat) { off.has(cat) ? off.delete(cat) : off.add(cat); apply(); return !off.has(cat); },

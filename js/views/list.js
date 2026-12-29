@@ -1,7 +1,7 @@
 import { CHECKLIST, DAYS, TRIP } from '../data.js';
 import { load, save, isBroken } from '../store.js';
 import { parseAmount, toTwd, sumLedger } from '../logic.js';
-import { esc, md, week } from '../ui.js';
+import { esc, md, week, hero, head } from '../ui.js';
 
 let part = 'check';
 let failed = false;
@@ -15,12 +15,12 @@ function checkHtml() {
     const mine = extra[g.id] || [];
     const all = [...g.items, ...mine];
     const n = all.filter(t => done[`${g.id}:${t}`]).length;
-    return `<h2>${g.name}（${n}/${all.length}）</h2><div class="card">
+    return `${head(g.name, `<span class="n"><em>${n}</em> / ${all.length}</span>`)}<div class="card">
       ${all.map((t, i) => {
         const own = i >= g.items.length;
         return `<div class="check"><input type="checkbox" id="${g.id}${i}" data-k="${esc(`${g.id}:${t}`)}"${done[`${g.id}:${t}`] ? ' checked' : ''}><label for="${g.id}${i}">${esc(t)}</label>${own ? `<button class="x" type="button" data-g="${g.id}" data-i="${i - g.items.length}" aria-label="刪除 ${esc(t)}">刪除</button>` : ''}</div>`;
       }).join('')}
-      <form data-add="${g.id}"><label class="wide">新增一項<input name="t" maxlength="40" autocomplete="off"></label><button class="btn wide" type="submit">加入</button></form>
+      <form class="add" data-add="${g.id}"><input name="t" maxlength="40" autocomplete="off" aria-label="新增一項" placeholder="新增一項"><button class="btn ink" type="submit">加入</button></form>
     </div>`;
   }).join('');
 }
@@ -30,8 +30,8 @@ function ledgerHtml(ctx, error, draft = {}) {
   const { total, byDay } = sumLedger(list, rate);
   const v = k => esc(draft[k] ?? '');
   return `
-    <h2>總計</h2><p class="sum">NT$ ${money(total)}</p>
-    <div class="card"><form id="add">
+    <div class="sum">總計<b>NT$ ${money(total)}</b></div>
+    <form id="add">
       <label>日期<select name="date">${DAYS.map(d => `<option value="${d.date}"${d.date === (draft.date || ctx.day) ? ' selected' : ''}>${md(d.date)}（${week(d.date)}）</option>`).join('')}</select></label>
       <label>分類<select name="cat">${KINDS.map(k => `<option${k === draft.cat ? ' selected' : ''}>${k}</option>`).join('')}</select></label>
       <label class="wide">項目<input name="what" maxlength="40" autocomplete="off" value="${v('what')}"></label>
@@ -39,17 +39,17 @@ function ledgerHtml(ctx, error, draft = {}) {
       <label>幣別<select name="cur"><option value="JPY">日圓</option><option value="TWD"${draft.cur === 'TWD' ? ' selected' : ''}>台幣</option></select></label>
       ${error ? `<p class="err" role="alert">${error}</p>` : ''}
       <button class="btn solid wide" type="submit">記一筆</button>
-    </form></div>
-    ${Object.keys(byDay).sort().map(d => `<h2>${md(d)}（${week(d)}）NT$ ${money(byDay[d])}</h2><div class="card">${list.filter(x => x.date === d).map(x => `
+    </form>
+    ${Object.keys(byDay).sort().map(d => `${head(`${md(d)}（${week(d)}）`, `<span class="n">NT$ ${money(byDay[d])}</span>`)}<div class="card">${list.filter(x => x.date === d).map(x => `
       <div class="row"><div class="what"><b>${esc(x.what)}</b><p>${esc(x.cat)}${x.cur === 'JPY' ? `，約 NT$ ${money(toTwd(x, rate))}` : ''}</p></div>
       <div class="amt">${x.cur === 'JPY' ? '¥' : 'NT$ '}${money(x.amount)}</div><button class="x" type="button" data-del="${x.id}" aria-label="刪除 ${esc(x.what)}">刪除</button></div>`).join('')}</div>`).join('')}
-    <h2>匯率</h2><div class="card"><form id="rate"><label class="wide">1 日圓等於多少台幣<input name="r" inputmode="decimal" value="${rate}"></label><button class="btn wide" type="submit">更新匯率</button></form></div>`;
+    ${head('匯率')}<form id="rate" class="add"><label>1 日圓等於多少台幣<input name="r" inputmode="decimal" value="${rate}"></label><button class="btn ink" type="submit">更新</button></form>`;
 }
 
 export function render(root, ctx, error, draft) {
   const again = (e, d) => render(root, ctx, e, d);
   root.innerHTML = `
-    <h1>清單記帳</h1>
+    ${hero('list', '清單記帳')}
     <div class="seg"><button type="button" data-p="check" aria-pressed="${part === 'check'}">清單</button><button type="button" data-p="ledger" aria-pressed="${part === 'ledger'}">記帳</button></div>
     ${part === 'check' ? checkHtml() : ledgerHtml(ctx, error, draft)}
     ${failed || isBroken() ? '<p class="err" role="alert">這支手機的儲存空間讀寫不了，剛才的內容可能沒有存到。行程照常能看。</p>' : ''}

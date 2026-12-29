@@ -12,11 +12,11 @@ export const PLACES = {
   busPrince: { map: 'naeba', cat: 'bus', name: '苗場王子飯店前（巴士站）', short: '王子飯店前', lat: 36.7919947, lon: 138.784672, note: '2/20 在這裡下車，2/24 從這裡上車' },
   busAsagai: { map: 'naeba', cat: 'bus', name: '浅貝下（巴士站）', short: '浅貝下', lat: 36.7892333, lon: 138.7935072, note: '只有普通車會停' },
   yuzawa: { map: 'naeba', cat: 'bus', name: '越後湯澤站', short: '越後湯澤站', lat: 36.9359839, lon: 138.8096335, note: '新幹線在這裡下車，站前轉巴士' },
-  kinroku: { map: 'naeba', cat: 'rent', name: '金六イレブン PART.1（本店）', short: '金六', lat: 36.788859, lon: 138.793418, note: '只收現金，要帶證件', tel: '080-4322-3726' },
+  kinroku: { map: 'naeba', cat: 'rent', name: '金六イレブン PART.1（本店）', short: '金六', lat: 36.788859, lon: 138.793418, note: '只收現金，要帶證件', tel: '080-4322-3726', ja: '金六イレブン PART.1（本店）', addr: '新潟県南魚沼郡湯沢町三国123' },
   tomiyaRental: { map: 'naeba', cat: 'rent', minor: true, name: 'TOMIYA RENTAL', lat: 36.7953131, lon: 138.7870327, note: '在 Tomiya 旁邊，價格沒查到' },
   hiuchi: { map: 'naeba', cat: 'spa', minor: true, name: '火打の湯（日帰りセンター）', short: '火打の湯', lat: 36.7956719, lon: 138.7848437, note: '付費泡湯，雪場旁邊' },
   yukisasa: { map: 'naeba', cat: 'spa', name: '雪ささの湯', short: '雪ささの湯', lat: 36.7887425, lon: 138.795375, note: '日歸溫泉。金六有優惠券' },
-  musashi: { map: 'naeba', cat: 'stay', name: '苗場武藏賓館', short: '武藏', lat: 36.7909285, lon: 138.790294, note: '共用衛浴，不含餐' },
+  musashi: { map: 'naeba', cat: 'stay', name: '苗場武藏賓館', short: '武藏', lat: 36.7909285, lon: 138.790294, note: '共用衛浴，不含餐', tel: '025-789-2123', ja: '苗場ムサシ', addr: '新潟県南魚沼郡湯沢町三国222' },
   yamanoyu: { map: 'naeba', cat: 'stay', name: '苗場 山乃湯', short: '山乃湯', lat: 36.789829, lon: 138.7906465, note: '共用衛浴' },
   petit: { map: 'naeba', cat: 'stay', name: 'Petit Hotel 雪ッ子荘', short: 'Petit', lat: 36.7906698, lon: 138.7894683, note: '共用衛浴，到店付款' },
   tomiya: { map: 'naeba', cat: 'stay', name: 'View Resort Inn Tomiya', short: 'Tomiya', lat: 36.7955434, lon: 138.7871115, note: '離雪場最近' },
@@ -32,9 +32,9 @@ export const PLACES = {
   toukichi: { map: 'naeba', cat: 'eat', name: '焼肉とうきち', lat: 36.7885261, lon: 138.7939635, note: '燒肉' },
   wakaki: { map: 'naeba', cat: 'eat', name: '若木食堂', lat: 36.7873602, lon: 138.796231, note: '拉麵、食堂' },
 
-  kazusaya: { map: 'tokyo', cat: 'stay', name: 'Hotel Kazusaya（日本橋）', short: 'Kazusaya', lat: 35.68972, lon: 139.7746, note: '雙床、私人衛浴。離小傳馬町站近' },
+  kazusaya: { map: 'tokyo', cat: 'stay', name: 'Hotel Kazusaya（日本橋）', short: 'Kazusaya', lat: 35.68972, lon: 139.7746, note: '雙床、私人衛浴。離小傳馬町站近', tel: '03-3241-1045', ja: 'ホテルかずさや', addr: '東京都中央区日本橋本町4-7-15' },
   tosei: { map: 'tokyo', cat: 'stay', name: 'Tosei Hotel Cocone 上野御徒町', short: 'Tosei Cocone', lat: 35.70645, lon: 139.77315, note: '雙床、私人衛浴' },
-  villa: { map: 'tokyo', cat: 'stay', name: 'Villa Fontaine 東京上野御徒町', short: 'Villa Fontaine', lat: 35.7054, lon: 139.7818, note: '雙床、私人衛浴' },
+  villa: { map: 'tokyo', cat: 'stay', name: 'Villa Fontaine 東京上野御徒町', short: 'Villa Fontaine', lat: 35.7054, lon: 139.7818, note: '雙床、私人衛浴', tel: '03-5833-5550', ja: 'ヴィラフォンテーヌ東京上野御徒町', addr: '東京都台東区小島2-4-4' },
   lio: { map: 'tokyo', cat: 'stay', name: 'LIO HOTEL 東京日暮里', short: 'LIO', lat: 35.73147, lon: 139.7685, note: '雙床、附陽台' },
   ueno: { map: 'tokyo', cat: 'bus', name: '上野站', short: '上野', lat: 35.71378, lon: 139.77732, note: '新幹線到越後湯澤從這裡搭' },
   keisei: { map: 'tokyo', cat: 'bus', name: '京成上野站', short: '京成上野', lat: 35.7109, lon: 139.7735, note: 'Skyliner 終點站' },
@@ -79,8 +79,8 @@ export const DAYS = [
   {
     date: '2027-02-19', title: '飛東京', area: 'tokyo',
     items: [
-      { time: '14:25', at: '15:25', end: '18:30', kind: 'flight', what: '酷航 TR874　桃園 → 成田', note: '起飛是台灣時間，抵達是日本時間。照近期班表，要跟訂位紀錄核對', status: 'todo' },
-      { when: '入境後', kind: 'train', what: 'Skyliner　成田 → 京成上野', note: '來回票已買，約 45 分', place: 'keisei' },
+      { time: '14:25', at: '15:25', end: '18:30', kind: 'flight', what: '酷航 TR874　桃園 → 成田', note: '起飛是台灣時間，抵達是日本時間。照近期班表，要跟訂位紀錄核對', status: 'todo', papers: ['out'] },
+      { when: '入境後', kind: 'train', what: 'Skyliner　成田 → 京成上野', note: '來回票已買，約 45 分', place: 'keisei', papers: ['vjw', 'skyliner'] },
     ],
   },
   {
@@ -118,14 +118,14 @@ export const DAYS = [
   {
     date: '2027-02-25', title: '回高雄', area: 'tokyo',
     items: [
-      { when: '早上', kind: 'train', what: 'Skyliner　京成上野 → 成田', note: '來回票已買。國際線建議提早 2 小時到機場', place: 'keisei' },
-      { time: '13:00', end: '16:40', kind: 'flight', what: '虎航 IT281　成田 → 高雄', note: '起飛是日本時間，抵達是台灣時間。照近期週四班表，要跟訂位紀錄核對', status: 'todo' },
+      { when: '早上', kind: 'train', what: 'Skyliner　京成上野 → 成田', note: '來回票已買。國際線建議提早 2 小時到機場', place: 'keisei', papers: ['skyliner'] },
+      { time: '13:00', end: '16:40', kind: 'flight', what: '虎航 IT281　成田 → 高雄', note: '起飛是日本時間，抵達是台灣時間。照近期週四班表，要跟訂位紀錄核對', status: 'todo', papers: ['back'] },
     ],
   },
 ];
 
 export const SKI = {
-  ticket: { what: 'Mt.Naeba 1 日券 3 張', note: '一天一張，苗場和神樂都能滑。完美行買的，兌換方式出發前確認', status: 'todo' },
+  ticket: { what: 'Mt.Naeba 1 日券 3 張', note: '一天一張，苗場和神樂都能滑。完美行買的，兌換方式出發前確認', status: 'todo', papers: ['lift'] },
   night: { what: '夜滑', note: '預計開到 2027/3/21，每天幾點到幾點還沒查到', status: 'todo' },
   gondola: { what: 'ドラゴンドラ（往神樂）', note: '預計開到 2027/3/22。雪票含不含，出發前確認', status: 'todo' },
   lesson: { date: null, what: '教練課一天', note: '哪一天、找誰還沒決定', status: 'todo' },
@@ -147,8 +147,46 @@ export const CONTACTS = [
   { name: '南越後交通 湯澤營業所', tel: '025-784-3321' },
   { name: '離雪場最近的診所', status: 'todo' },
   { name: '旅遊保險', status: 'todo' },
-  { name: '駐日代表處急難救助', status: 'todo' },
+  { name: '駐日代表處急難救助', tel: '080-1009-7179', note: '只限急難。另一支 080-1009-7436' },
 ];
+
+// 票券夾的格子。圖片只存在手機裡，這裡只有名稱。行程項目用 papers: ['代號'] 連過來
+export const PAPERS = [
+  { id: 'vjw', name: 'Visit Japan Web', note: '入境和海關的 QR Code' },
+  { id: 'out', name: '去程登機證', note: '2/19 桃園 → 成田' },
+  { id: 'back', name: '回程登機證', note: '2/25 成田 → 高雄' },
+  { id: 'skyliner', name: 'Skyliner', note: '來回票或兌換憑證' },
+  { id: 'lift', name: '雪票', note: '兌換憑證或 QR Code' },
+  { id: 'stay', name: '訂房確認', note: '三個住宿都可以放這裡' },
+  { id: 'safe', name: '旅遊保險', note: '保單和理賠電話' },
+  { id: 'etc', name: '其他' },
+];
+
+// 放大給對方看的日文。地址卡由 STAYS 和 PLACES 的 ja、addr 自動產生
+export const PHRASES = [
+  { id: 'help', name: '求助', items: [
+    { ja: 'けがをしました。救急車を呼んでください。', zh: '我受傷了，請叫救護車。' },
+    { ja: '動けません。スキーパトロールを呼んでください。', zh: '我動不了，請叫滑雪巡邏隊。' },
+    { ja: '頭を打ちました。病院に行きたいです。', zh: '我撞到頭了，想去醫院。' },
+    { ja: '中国語か英語が話せる人はいますか？', zh: '有人會說中文或英文嗎？' },
+  ] },
+  { id: 'rent', name: '租雪具', items: [
+    { ja: 'スノーボードとブーツを借りたいです。', zh: '我想租單板和雪靴。' },
+    { ja: 'ヘルメットも借りたいです。', zh: '我也想租安全帽。' },
+    { ja: 'ブーツを試着してもいいですか？', zh: '可以試穿雪靴嗎？' },
+    { ja: 'ブーツがきついです。大きいサイズに替えてください。', zh: '雪靴太緊，請換大一點的。' },
+    { ja: 'レギュラーです。左足が前です。', zh: '我是 Regular，左腳在前。' },
+    { ja: 'グーフィーです。右足が前です。', zh: '我是 Goofy，右腳在前。' },
+    { ja: 'いつまでに返せばいいですか？', zh: '最晚什麼時候要還？' },
+  ] },
+  { id: 'ride', name: '搭車', items: [
+    { ja: 'このバスは「苗場プリンスホテル前」に行きますか？', zh: '這班巴士到苗場王子飯店前嗎？' },
+    { ja: 'このバスは越後湯沢駅に行きますか？', zh: '這班巴士到越後湯澤站嗎？' },
+  ] },
+];
+
+// Claude 的即時翻譯不能嵌進網頁，只能開 Claude 並帶入這句話：請開啟即時翻譯，幫我和說日文的人對話。我說中文。
+export const TALK = 'https://claude.ai/new?q=%E8%AB%8B%E9%96%8B%E5%95%9F%E5%8D%B3%E6%99%82%E7%BF%BB%E8%AD%AF%EF%BC%8C%E5%B9%AB%E6%88%91%E5%92%8C%E8%AA%AA%E6%97%A5%E6%96%87%E7%9A%84%E4%BA%BA%E5%B0%8D%E8%A9%B1%E3%80%82%E6%88%91%E8%AA%AA%E4%B8%AD%E6%96%87%E3%80%82';
 
 export const CHECKLIST = [
   { id: 'own', name: '自己帶', items: ['護照', '雪衣、雪褲', '手套', '護目鏡', '保暖內層、雪襪', '日圓現金（金六只收現金）', '信用卡', '上網卡或漫遊', '充電器、行動電源', '防曬、護唇膏', '常備藥'] },
@@ -158,14 +196,14 @@ export const CHECKLIST = [
 
 export const MAPS = {
   naeba: {
-    title: '苗場', img: 'assets/base_osm.jpg', bounds: { w: 138.745, e: 138.835, s: 36.775, n: 36.965 },
-    detail: { img: 'assets/village_osm.jpg', bounds: { w: 138.7795, e: 138.8015, s: 36.7835, n: 36.7995 } },
-    home: { lat: 36.7922, lon: 138.7903, zoom: 2.5 }, near: 2, eatFrom: 5, max: 16,
+    title: '苗場', img: 'assets/base_map.jpg', bounds: { w: 138.745, e: 138.835, s: 36.775, n: 36.965 },
+    detail: { img: 'assets/village_map.jpg', bounds: { w: 138.7795, e: 138.8015, s: 36.7835, n: 36.7995 } },
+    home: { lat: 36.7917, lon: 138.7903, zoom: 2.06 }, near: 1.6, minorFrom: 5, max: 16,
     hubs: ['slope', 'busPrince', 'busAsagai'], always: ['slope', 'busPrince', 'yuzawa'],
   },
   tokyo: {
-    title: '東京上野', img: 'assets/tokyo_osm.jpg', bounds: { w: 139.748, e: 139.798, s: 35.672, n: 35.74 },
-    home: { lat: 35.7018, lon: 139.778, zoom: 0.74 }, near: 0, eatFrom: 0, max: 6,
+    title: '東京上野', img: 'assets/tokyo_map.jpg', bounds: { w: 139.748, e: 139.798, s: 35.672, n: 35.74 },
+    home: { lat: 35.6995, lon: 139.777, zoom: 0.6 }, near: 0, minorFrom: 0, max: 6,
     hubs: ['ueno', 'keisei', 'nippori'], always: [],
   },
 };
