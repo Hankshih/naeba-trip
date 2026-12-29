@@ -8,6 +8,8 @@ import * as snow from './views/snow.js';
 import * as map from './views/map.js';
 import * as move from './views/move.js';
 import * as list from './views/list.js';
+import * as papers from './views/papers.js';
+import * as cards from './views/cards.js';
 
 const VIEWS = {
   trip: ['行程', trip],
@@ -15,6 +17,8 @@ const VIEWS = {
   map: ['地圖', map],
   move: ['交通住宿', move],
   list: ['清單記帳', list],
+  papers: ['票券', papers, 'move'], // 第三個值：屬於哪個分頁，底部不另外列
+  cards: ['日文卡', cards, 'move'],
 };
 
 const $ = s => document.querySelector(s);
@@ -31,14 +35,24 @@ ctx.day = pickDay(ctx.today, TRIP.start, TRIP.end);
 const current = () => (VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : 'trip');
 function show() {
   const tab = current();
-  $('#tabs').innerHTML = Object.entries(VIEWS)
-    .map(([id, [name]]) => `<a href="#${id}"${id === tab ? ' aria-current="page"' : ''}>${name}</a>`).join('');
+  const main = VIEWS[tab][2] || tab;
+  $('#tabs').innerHTML = Object.entries(VIEWS).filter(([, v]) => !v[2])
+    .map(([id, [name]]) => `<a href="#${id}"${id === main ? ' aria-current="page"' : ''}>${name}</a>`).join('');
   const root = $('#main');
   root.onclick = root.onchange = root.onsubmit = null;
-  document.querySelector('meta[name=theme-color]').content = SKY[tab];
+  document.querySelector('meta[name=theme-color]').content = SKY[main];
   VIEWS[tab][1].render(root, ctx);
 }
 addEventListener('hashchange', () => { show(); scrollTo(0, 0); });
+
+// 日文卡和票券的按鈕散在各分頁，統一在這裡開
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-place], [data-phrase], [data-paper]');
+  if (!b) return;
+  if (b.dataset.place) cards.openPlace(b.dataset.place);
+  if (b.dataset.phrase) cards.openPhrase(b.dataset.phrase);
+  if (b.dataset.paper && !(await papers.open(b.dataset.paper))) ctx.go('papers');
+});
 
 const net = () => { $('#offline').hidden = navigator.onLine; };
 addEventListener('online', net);
@@ -49,15 +63,17 @@ async function refreshWeather() {
   if (['trip', 'snow'].includes(current())) show();
 }
 
-// 從背景回到 App：跨日就跳到新的一天
-document.addEventListener('visibilitychange', () => {
+// 跨日就跳到新的一天
+function tick() {
   if (document.hidden) return;
   const today = jpToday(now());
   if (today !== ctx.today) ctx.day = pickDay(today, TRIP.start, TRIP.end);
   ctx.today = today;
   ctx.time = jpTime(now());
   if (current() === 'trip') show();
-});
+}
+document.addEventListener('visibilitychange', tick); // 從背景回到 App
+setInterval(tick, 60e3); // 一直開著時，「還有幾分」也會跟著走
 
 async function setupOffline() {
   if (!('serviceWorker' in navigator)) return;

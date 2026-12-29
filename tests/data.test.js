@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { TRIP, HOLIDAYS, PLACES, STAYS, BUSES, DAYS, SKI, CONTACTS, CHECKLIST, MAPS, CATS } from '../js/data.js';
+import { TRIP, HOLIDAYS, PLACES, STAYS, BUSES, DAYS, SKI, CONTACTS, CHECKLIST, MAPS, CATS, PAPERS, PHRASES } from '../js/data.js';
 import { tableFor, daysBetween, project } from '../js/logic.js';
 
 const STATUS = [undefined, 'confirmed', 'tentative', 'todo'];
@@ -71,4 +71,15 @@ test('沒有 email，也沒有像訂位代號的文字', () => {
   assert.doesNotMatch(src, /[\w.+-]+@[\w-]+\.\w+/);
   const codes = (src.match(/\b[A-Z0-9]{6}\b/g) || []).filter(s => /[A-Z]/.test(s) && /\d/.test(s));
   assert.deepEqual(codes, []);
+});
+
+test('行程連到的票券都有格子，代號不重複', () => {
+  const ids = PAPERS.map(p => p.id);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const x of [...DAYS.flatMap(d => d.items), SKI.ticket]) for (const id of x.papers || []) assert.ok(ids.includes(id), id);
+});
+
+test('要住的地方和租雪具的店都有日文名稱和地址，日文句都有中文', () => {
+  for (const id of [...STAYS.map(s => s.place), SKI.rental.place]) assert.ok(PLACES[id].ja && PLACES[id].addr, `${id} 缺日文名稱或地址`);
+  for (const g of PHRASES) for (const x of g.items) assert.ok(x.ja && x.zh, g.id);
 });

@@ -1,5 +1,5 @@
 // 離線存檔。VERSION 由 npm run stamp 依內容算出來，不要手動改
-const VERSION = 'naeba-607d2a47bc';
+const VERSION = 'naeba-3df9162bab';
 const FILES = [
   './',
   'index.html',
@@ -9,12 +9,15 @@ const FILES = [
   'js/data.js',
   'js/logic.js',
   'js/map.js',
+  'js/photos.js',
   'js/store.js',
   'js/ui.js',
   'js/weather.js',
+  'js/views/cards.js',
   'js/views/list.js',
   'js/views/map.js',
   'js/views/move.js',
+  'js/views/papers.js',
   'js/views/snow.js',
   'js/views/trip.js',
   'assets/base_map.jpg',

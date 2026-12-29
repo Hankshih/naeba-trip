@@ -1,4 +1,6 @@
 // 各分頁共用的小零件
+import { PAPERS } from './data.js';
+
 const ENT = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export const esc = s => String(s).replace(/[&<>"']/g, c => ENT[c]);
 export const tag = s => (s === 'tentative' ? '<em class="tag">暫定</em>' : s === 'todo' ? '<em class="tag q">待確認</em>' : '');
@@ -22,3 +24,20 @@ export const cnRange = (a, b) => {
   const [am, ad, bm, bd] = [a.slice(5, 7), a.slice(8, 10), b.slice(5, 7), b.slice(8, 10)].map(Number);
   return `${cn(am)}月${cn(ad)}日至${am === bm ? '' : cn(bm) + '月'}${cn(bd)}日`;
 };
+
+export const jaCard = id => `<button class="btn" type="button" data-place="${id}">日文地址</button>`;
+// 一排按鈕，沒有按鈕就不留空位
+export const btns = (...parts) => { const s = parts.filter(Boolean).join(''); return s && `<div class="btns">${s}</div>`; };
+export const paperBtns = (ids = []) => ids.map(id => `<button class="btn" type="button" data-paper="${id}">${esc(PAPERS.find(p => p.id === id).name)}</button>`).join('');
+export const subTabs = now => `<div class="seg">${[['move', '交通住宿'], ['papers', '票券'], ['cards', '日文卡']].map(([id, name]) => `<a href="#${id}"${id === now ? ' aria-current="page"' : ''}>${name}</a>`).join('')}</div>`;
+
+// 全螢幕顯示：日文大字、票券圖片
+export function showBig(html, onClose) {
+  const d = document.createElement('dialog');
+  d.className = 'big';
+  d.innerHTML = `<button class="btn close" type="button">關閉</button>${html}`;
+  d.querySelector('.close').onclick = () => d.close();
+  d.onclose = () => { d.remove(); onClose?.(); };
+  document.body.append(d);
+  d.showModal();
+}

@@ -1,8 +1,8 @@
 import { SKI, CONTACTS, PLACES, DAYS } from '../data.js';
 import { weatherLine } from '../weather.js';
-import { tag, nav, tel, md, week, stamp, hero, head } from '../ui.js';
+import { tag, nav, tel, md, week, stamp, hero, head, btns, paperBtns } from '../ui.js';
 
-const info = x => `<div class="row"><div class="what"><b>${x.what}</b>${tag(x.status)}<p>${x.note}</p></div></div>`;
+const info = x => `<div class="row"><div class="what"><b>${x.what}</b>${tag(x.status)}<p>${x.note}</p>${btns(paperBtns(x.papers))}</div></div>`;
 // 「單板加雪靴一天 ¥3,500」拆成左邊名稱、右邊價格；沒有價格的是提醒
 const PRICE = /^(.*) (¥[\d,]+)$/;
 
@@ -28,11 +28,12 @@ export function render(root, ctx) {
     ${head('天氣')}${weather(ctx.weather)}
     ${head('滑雪')}<div class="card">${[SKI.ticket, lesson, SKI.night, SKI.gondola].map(info).join('')}</div>
     ${head('租雪具', nav(shop))}
-    <div class="row"><div class="what"><b>${SKI.rental.what}</b></div>${tel(shop.tel)}</div>
+    <div class="row"><div class="what"><b>${SKI.rental.what}</b><br><a class="btn" href="#cards">租雪具日文</a></div>${tel(shop.tel)}</div>
     ${lines.filter(Array.isArray).map(m => `<div class="price"><span>${m[1]}</span><b>${m[2]}</b></div>`).join('')}
     ${lines.filter(l => !Array.isArray(l)).map(l => `<p class="band">${l}</p>`).join('')}
     ${head('緊急聯絡')}
     <div class="sos">${sos.map(c => `<a href="tel:${c.tel}">${c.name}<b>${c.tel}</b></a>`).join('')}</div>
+    <div class="row"><div class="what"><b>求助的日文</b><p>放大給對方看</p></div><a class="btn" href="#cards">打開</a></div>
     ${CONTACTS.filter(c => c.tel && !sos.includes(c)).map(c => `<div class="row"><div class="what"><b>${c.name}</b>${tag(c.status)}${c.note ? `<p>${c.note}</p>` : ''}</div>${tel(c.tel)}</div>`).join('')}
     ${open.length ? `<div class="row"><div class="what"><b>${open.map(c => c.name).join('、')}</b>${tag('todo')}</div></div>` : ''}`;
 }

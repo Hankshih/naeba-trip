@@ -17,7 +17,23 @@ export const laterRuns = (runs, dep) => runs.filter(r => r.dep > dep);
 export const stayOn = (date, stays) => stays.find(s => s.from <= date && date < s.to) || null;
 
 // at 是日本時間，只有在 time 不是日本時間時才需要寫
-export const nextIndex = (items, time) => items.findIndex(i => (i.at || i.time) && (i.at || i.time) >= time);
+const clock = i => i.at || i.time;
+const over = (i, time, isDone) => isDone(i) || clock(i) < time;
+export const nextIndex = (items, time, isDone = () => false) => items.findIndex(i => clock(i) && !over(i, time, isDone));
+
+// 接下來要做的：下一個有時間的項目，加上排在它前面、還沒做的「下午」「滑完」這類項目
+export function upcoming(items, time, isDone = () => false) {
+  const next = nextIndex(items, time, isDone);
+  const past = items.findLastIndex((i, n) => clock(i) && (next < 0 || n < next) && over(i, time, isDone));
+  return items.filter((i, n) => n > past && (next < 0 || n <= next) && !isDone(i));
+}
+
+export function untilText(from, to) {
+  const min = t => +t.slice(0, 2) * 60 + +t.slice(3);
+  const m = min(to) - min(from);
+  if (m <= 0) return '就是現在';
+  return '還有 ' + [m >= 60 && `${Math.floor(m / 60)} 小時`, m % 60 && `${m % 60} 分`].filter(Boolean).join(' ');
+}
 
 export function parseAmount(text) {
   const n = Number(String(text).replace(/[,\s]/g, ''));

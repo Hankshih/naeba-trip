@@ -65,3 +65,23 @@ test('地圖座標和距離', () => {
   const d = L.metres({ lat: 36.9359839, lon: 138.8096335 }, { lat: 36.7919947, lon: 138.784672 });
   assert.ok(d > 16000 && d < 16300, `越後湯澤到苗場直線約 16 km，算出 ${d}`);
 });
+
+test('接下來：包含「下午」這類沒有時間的項目，做完的不算', () => {
+  const items = [{ what: 'a', time: '11:02' }, { what: 'b', time: '13:10' }, { what: 'c', when: '下午' }];
+  const names = (time, done = []) => L.upcoming(items, time, i => done.includes(i.what)).map(i => i.what);
+  assert.deepEqual(names('10:00'), ['a']);
+  assert.deepEqual(names('12:00'), ['b']);
+  assert.deepEqual(names('10:00', ['a']), ['b']);
+  assert.deepEqual(names('13:30'), ['c']);
+  assert.deepEqual(names('13:30', ['c']), []);
+  const back = [{ what: 'ski', when: '上午' }, { what: 'bus', time: '14:15' }];
+  assert.deepEqual(L.upcoming(back, '14:00').map(i => i.what), ['ski', 'bus']);
+  assert.deepEqual(L.upcoming(back, '15:00').map(i => i.what), []);
+});
+
+test('還有多久', () => {
+  assert.equal(L.untilText('12:30', '13:10'), '還有 40 分');
+  assert.equal(L.untilText('10:00', '13:10'), '還有 3 小時 10 分');
+  assert.equal(L.untilText('10:00', '12:00'), '還有 2 小時');
+  assert.equal(L.untilText('13:10', '13:10'), '就是現在');
+});
