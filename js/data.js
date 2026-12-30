@@ -79,12 +79,20 @@ export const BUSES = {
 };
 export const BUS_PDF = 'https://www.minamiechigo.co.jp/pdf/news/skibus-jikokuhyo.pdf';
 
+// 出發前要買的，出發前顯示在行程頁最上面，打勾就劃掉。by 是建議最晚哪天買（自己抓的，不是官方期限）
+export const BUYS = [
+  { by: '2027-02-12', what: '安達旅平險', note: '加買海外旅遊不便險，兩個人要各自投保。生效時間填出門的時間，最晚出發前 1 小時買完。官方寫專業滑雪不賠，一般滑雪賠不賠先打 0800-656-068 問', link: { name: '去投保', url: 'https://www.chubbtravelinsurance.com.tw/cti/tw-zh/home.html' } },
+  { by: '2027-02-17', what: 'JCB 日本 eSIM，7 天吃到飽', note: '在 MyJapan+ by JCB App 註冊時一起買，¥1,830。要用台灣發行的 JCB 卡和能收簡訊的台灣門號。先買好、裝好，兌換碼到日本再輸入', link: { name: '看說明', url: 'https://www.specialoffers.jcb/zh-tw/myjapan-app/' } },
+];
+
 export const DAYS = [
   {
     date: '2027-02-19', title: '飛東京', area: 'tokyo',
     items: [
       { time: '14:25', at: '15:25', end: '18:30', kind: 'flight', what: '酷航 TR874　桃園 → 成田', note: '起飛是台灣時間，抵達是日本時間。照近期班表，要跟訂位紀錄核對', status: 'todo', papers: ['out'] },
+      { when: '入境後', kind: 'do', what: '開通 JCB eSIM', note: '輸入兌換碼就開始算 7 天，再把行動數據切到 Japan SIM' },
       { when: '入境後', kind: 'train', what: 'Skyliner　成田 → 京成上野', note: '來回票已買，約 45 分', place: 'keisei', papers: ['vjw', 'skyliner'] },
+      { when: '晚上', kind: 'do', what: '買日本落地保險', note: '東京海上，今天就要買：隔天 0:00 才生效，明天開始才有保障。保到 2/25 是 6 天 ¥3,820，滑雪受傷也賠。人在日本才能買，入境第 5 天截止', link: { name: '去投保', url: 'https://tokiomarinenichido.jp/zh-hant/china2/' } },
     ],
   },
   {
@@ -153,7 +161,7 @@ export const CONTACTS = [
   { name: '金六イレブン（中文）', tel: '080-4322-3726' },
   { name: '南越後交通 湯澤營業所', tel: '025-784-3321' },
   { name: '離雪場最近的診所', status: 'todo' },
-  { name: '旅遊保險', status: 'todo' },
+  { name: '安達海外急難救助', tel: '+886-2-2326-6758', note: '24 小時' },
   { name: '駐日代表處急難救助', tel: '080-1009-7179', note: '只限急難。另一支 080-1009-7436' },
 ];
 
@@ -196,7 +204,7 @@ export const PHRASES = [
 export const TALK = 'https://claude.ai/new?q=%E8%AB%8B%E9%96%8B%E5%95%9F%E5%8D%B3%E6%99%82%E7%BF%BB%E8%AD%AF%EF%BC%8C%E5%B9%AB%E6%88%91%E5%92%8C%E8%AA%AA%E6%97%A5%E6%96%87%E7%9A%84%E4%BA%BA%E5%B0%8D%E8%A9%B1%E3%80%82%E6%88%91%E8%AA%AA%E4%B8%AD%E6%96%87%E3%80%82';
 
 export const CHECKLIST = [
-  { id: 'own', name: '自己帶', items: ['護照', '雪衣、雪褲', '手套', '護目鏡', '保暖內層、雪襪', '日圓現金（金六只收現金）', '信用卡', '上網卡或漫遊', '充電器、行動電源', '防曬、護唇膏', '常備藥'] },
+  { id: 'own', name: '自己帶', items: ['護照', '雪衣、雪褲', '手套', '護目鏡', '保暖內層、雪襪', '日圓現金（金六只收現金）', '信用卡', '充電器、行動電源', '防曬、護唇膏', '常備藥'] },
   { id: 'rent', name: '現場租', items: ['雪板', '雪靴', '安全帽'] },
   { id: 'buy', name: '要買', items: ['暖暖包', '零食（越後湯澤站前）'] },
 ];

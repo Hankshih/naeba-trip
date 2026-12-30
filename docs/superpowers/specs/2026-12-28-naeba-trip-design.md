@@ -88,6 +88,10 @@
 - **票券**：在「交通住宿」裡切換。QR Code、登機證等圖片存在手機的 IndexedDB（`naeba-photos`），不上傳，行程項目用 `papers` 連過去。只收圖片，PDF 先截圖。
 - **日文卡**：在「交通住宿」裡切換。求助、地址、租雪具、搭車的日文，放大給對方看。換住宿時，`PLACES` 要有 `ja`、`addr`，沒有的話測試會擋下來。要來回對話時，按鈕會打開 Claude 的即時翻譯（要網路和付費方案，手機上能不能直接跳進 App 還沒測）：https://support.claude.com/en/articles/19080023-use-live-translation
 
+### 3.7 出發前要買（2026-12-30 加）
+
+出發前，行程頁在當天行程上面列出 `BUYS`（安達旅平險、JCB eSIM），可以打勾，建議日期剩 7 天內還沒買就標黃底。日本落地保險要入境後才能買，所以放在 2/19 的行程裡。沒有推播，要打開 App 才看得到。
+
 ## 4. 資料
 
 所有行程內容集中在 `js/data.js`，畫面程式不寫死任何行程資料。
@@ -138,7 +142,8 @@
 4. 完美行雪票怎麼兌換、含不含ドラゴンドラ。
 5. 夜滑幾點到幾點。
 6. 住武藏賓館的話，在「浅貝下」下車會不會比「苗場王子飯店前」近。
-7. 離雪場最近的診所、保險公司電話。
+7. 離雪場最近的診所。
+8. 安達賠不賠一般滑雪（官方只寫「專業滑雪」不賠），打 0800-656-068 問。
 
 ## 5. 程式怎麼分
 
@@ -229,6 +234,9 @@ README.md               怎麼預覽、怎麼改行程、怎麼發布
 - 巴士：南越後交通「湯沢地区冬期時刻表」2026/12/11 改正 https://www.minamiechigo.co.jp/pdf/news/skibus-jikokuhyo.pdf
 - 雪場：https://www.princehotels.co.jp/ski/naeba/
 - 租雪具：https://kin611.com/rental/price/
+- 安達（2026-12-30 查）：https://www.chubbtravelinsurance.com.tw/cti/tw-zh/home/help/faqs.html
+- 日本落地保險（2026-12-30 查）：https://tokiomarinenichido.jp/zh-hant/china2/ 、https://tokiomarinenichido.jp/japan/blog/mustcheck/
+- JCB eSIM（2026-12-30 查）：兌換碼 https://povo.jp/lp/myjapan-esim_release ；價格到 2027/7/31，來自 https://www.money101.com.tw/blog/myjapan-by-jcb ，不是官方頁
 - 航班：Flightradar24 的 TR874、IT281 近期班表（2026/12/27 查）
 - 新幹線時間、飯店、雪票、地圖：規劃頁
 - 天氣：https://open-meteo.com/
