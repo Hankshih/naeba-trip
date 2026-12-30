@@ -1,11 +1,12 @@
-import { MAPS, PLACES, CATS, STAYS } from '../data.js';
+import { MAPS, PLACES, CATS, STAYS, DAYS, SKI } from '../data.js';
 import { metres } from '../logic.js';
 import { createMap } from '../map.js';
+import { icon, iconOf } from '../icons.js';
 import { nav, tel, tag } from '../ui.js';
 
 let which = 'naeba';
 const far = m => (m >= 1000 ? (m / 1000).toFixed(1) + ' km' : Math.round(m / 10) * 10 + ' m');
-const mark = p => (p.no ? `<span class="no c-${p.cat}">${p.no}</span>` : '<span class="no dot"></span>');
+const mark = p => `<span class="mark c-${p.cat}">${icon(iconOf(p))}</span>`;
 const status = p => tag(STAYS.find(s => s.place === p.id)?.status);
 
 function details(p, cfg) {
@@ -23,21 +24,23 @@ export function render(root, ctx) {
   const chosen = new Set(STAYS.map(s => s.place)); // 住宿只標已選的
   const pins = Object.entries(PLACES).map(([id, p]) => ({ id, ...p }))
     .filter(p => p.map === which && (p.cat !== 'stay' || chosen.has(p.id)));
-  // 餐廳只畫小圓點，其他編號；次要的排後面
+  // 行程會用到的地點，擠在一起時優先顯示
+  const planned = new Set([...chosen, SKI.rental.place, ...DAYS.flatMap(d => d.items.map(i => i.place))]);
+  for (const p of pins) p.planned = planned.has(p.id);
+  // 餐廳收在一起，次要的排後面
   const main = pins.filter(p => p.cat !== 'eat').sort((a, b) => !!a.minor - !!b.minor);
-  main.forEach((p, i) => { p.no = i + 1; });
   const eat = pins.filter(p => p.cat === 'eat');
   const cats = Object.keys(CATS).filter(c => pins.some(p => p.cat === c));
   root.innerHTML = `
     <h1 class="sr">地圖</h1>
     <div class="mapwrap"><div class="mapbox"></div></div>
     <div class="tools"><button type="button" data-a="home">${which === 'naeba' ? '小街' : '上野'}</button><button type="button" data-a="all">看全部</button><button type="button" data-z="0.625" aria-label="縮小">−</button><button type="button" data-z="1.6" aria-label="放大">＋</button></div>
+    <div class="chips" aria-label="圖示說明，點一下可以隱藏或顯示">${cats.map(c => `<button type="button" data-c="${c}" aria-pressed="true"><span class="marks">${[...new Set(pins.filter(p => p.cat === c).map(iconOf))].map(i => mark({ cat: c, icon: i })).join('')}</span>${CATS[c]}</button>`).join('')}</div>
     <div class="seg">${Object.entries(MAPS).map(([id, m]) => `<button type="button" data-m="${id}" aria-pressed="${id === which}">${m.title}</button>`).join('')}</div>
     <section class="pick" aria-live="polite"></section>
     ${main.map(line).join('')}
-    ${eat.length ? `<details><summary><span class="no dot"></span>${CATS.eat} ${eat.length} 間</summary>${eat.map(line).join('')}</details>` : ''}
-    <div class="chips" aria-label="地圖上要顯示的種類">${cats.map(c => `<button type="button" data-c="${c}" aria-pressed="true">${CATS[c]}</button>`).join('')}</div>
-    <p class="fine">點上面的種類，可以在地圖上隱藏或顯示。底圖：© OpenStreetMap contributors，各頁插圖的山形：Mapzen Terrain Tiles（AWS）。距離是直線，雪地走路會更久。餐廳有沒有營業，出發前再確認。</p>`;
+    ${eat.length ? `<details><summary>${mark({ cat: 'eat' })}${CATS.eat} ${eat.length} 間</summary>${eat.map(line).join('')}</details>` : ''}
+    <p class="fine">點地圖下面的圖示，可以隱藏或顯示那一種。底圖：© OpenStreetMap contributors，各頁插圖的山形：Mapzen Terrain Tiles（AWS）。距離是直線，雪地走路會更久。餐廳有沒有營業，出發前再確認。</p>`;
   const map = createMap(root.querySelector('.mapbox'), cfg, pins, p => {
     root.querySelector('.pick').innerHTML = details(p, cfg);
     for (const el of root.querySelectorAll('[data-row]')) el.hidden = el.dataset.row === p.id;

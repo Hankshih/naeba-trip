@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { TRIP, HOLIDAYS, PLACES, STAYS, BUSES, DAYS, SKI, CONTACTS, CHECKLIST, MAPS, CATS, PAPERS, PHRASES } from '../js/data.js';
+import { ICONS, iconOf } from '../js/icons.js';
 import { tableFor, daysBetween, project } from '../js/logic.js';
 
 const STATUS = [undefined, 'confirmed', 'tentative', 'todo'];
@@ -82,4 +83,8 @@ test('行程連到的票券都有格子，代號不重複', () => {
 test('要住的地方和租雪具的店都有日文名稱和地址，日文句都有中文', () => {
   for (const id of [...STAYS.map(s => s.place), SKI.rental.place]) assert.ok(PLACES[id].ja && PLACES[id].addr, `${id} 缺日文名稱或地址`);
   for (const g of PHRASES) for (const x of g.items) assert.ok(x.ja && x.zh, g.id);
+});
+
+test('每個地點都有圖示', () => {
+  for (const [id, p] of Object.entries(PLACES)) assert.ok(ICONS.includes(iconOf(p)), id);
 });
