@@ -4,7 +4,7 @@
 export const TRIP = { title: '苗場滑雪', start: '2027-02-19', end: '2027-02-25', rate: 0.21, checked: '2026-12-28' };
 export const HOLIDAYS = ['2027-02-23']; // 平日遇到的日本國定假日，巴士走假日班表
 
-export const CATS = { ski: '雪場', stay: '住宿', rent: '租雪具', eat: '吃飯', spa: '溫泉', bus: '車站、巴士' };
+export const CATS = { ski: '雪場', stay: '住宿', rent: '租雪具', shop: '買裝備', eat: '吃飯', spa: '溫泉', bus: '車站、巴士' };
 
 export const PLACES = {
   slope: { map: 'naeba', cat: 'ski', name: '苗場滑雪場（雪道底）', short: '雪場', lat: 36.7953474, lon: 138.786228, note: '纜車、雪道出發的地方' },
@@ -36,6 +36,7 @@ export const PLACES = {
   tosei: { map: 'tokyo', cat: 'stay', name: 'Tosei Hotel Cocone 上野御徒町', short: 'Tosei Cocone', lat: 35.70645, lon: 139.77315, note: '雙床、私人衛浴' },
   villa: { map: 'tokyo', cat: 'stay', name: 'Villa Fontaine 東京上野御徒町', short: 'Villa Fontaine', lat: 35.7054, lon: 139.7818, note: '雙床、私人衛浴', tel: '03-5833-5550', ja: 'ヴィラフォンテーヌ東京上野御徒町', addr: '東京都台東区小島2-4-4' },
   lio: { map: 'tokyo', cat: 'stay', name: 'LIO HOTEL 東京日暮里', short: 'LIO', lat: 35.73147, lon: 139.7685, note: '雙床、附陽台' },
+  victoria: { map: 'tokyo', cat: 'shop', name: 'Victoria 御茶ノ水本店', short: 'Victoria', lat: 35.694909, lon: 139.762531, note: '滑雪、單板用品。平日和週六 11:00–20:00，可免稅', tel: '03-3295-2955' },
   ueno: { map: 'tokyo', cat: 'bus', icon: 'train', name: '上野站', short: '上野', lat: 35.71378, lon: 139.77732, note: '新幹線到越後湯澤從這裡搭' },
   keisei: { map: 'tokyo', cat: 'bus', icon: 'train', name: '京成上野站', short: '京成上野', lat: 35.7109, lon: 139.7735, note: 'Skyliner 終點站' },
   okachimachi: { map: 'tokyo', cat: 'bus', icon: 'train', name: '御徒町站', short: '御徒町', lat: 35.70746, lon: 139.7745, note: 'JR 山手線、京濱東北線' },
@@ -57,10 +58,10 @@ export const BUSES = {
   up: {
     table: 'holiday', from: '越後湯澤站', to: '苗場王子飯店前', fare: 700,
     runs: [
-      { dep: '13:10', arr: '13:48', type: '普通' },
-      { dep: '13:35', arr: '14:20', type: '急行' },
-      { dep: '14:15', arr: '15:00', type: '急行' },
-      { dep: '14:25', arr: '15:03', type: '普通' },
+      { dep: '15:30', arr: '16:08', type: '普通' },
+      { dep: '16:45', arr: '17:23', type: '普通' },
+      { dep: '17:15', arr: '17:53', type: '普通' },
+      { dep: '18:40', arr: '19:18', type: '普通' },
     ],
   },
   down: {
@@ -84,12 +85,14 @@ export const DAYS = [
     ],
   },
   {
-    date: '2027-02-20', title: '上野到苗場', area: 'naeba',
+    date: '2027-02-20', title: '買裝備、到苗場', area: 'naeba',
     items: [
-      { time: '11:02', end: '12:08', kind: 'train', what: '新幹線 たにがわ 85　上野 → 越後湯澤', note: '自由席 ¥6,160', place: 'ueno' },
-      { time: '12:08', kind: 'food', what: '站前午餐、買零食', place: 'yuzawa' },
-      { time: '13:10', end: '13:48', kind: 'bus', bus: 'up', what: '巴士　越後湯澤 → 苗場', note: '¥700，可以刷卡。車上不能換開大鈔', place: 'yuzawa' },
-      { when: '下午', kind: 'do', what: '金六租雪具', note: '只收現金，要帶證件', place: 'kinroku' },
+      { when: '早上', kind: 'do', what: '行李寄放在上野站', place: 'ueno' },
+      { time: '11:00', kind: 'do', what: '御茶水買護甲、手套、安全帽', note: '先去 Victoria，11:00 開門。最晚 13:00 離開，回上野拿行李', place: 'victoria' },
+      { time: '13:46', end: '14:56', kind: 'train', what: '新幹線 とき 323　上野 → 越後湯澤', note: '自由席 ¥6,160。沒趕上就搭 14:46 或 15:46。2 月版時刻表出來要再核對', place: 'ueno', status: 'todo' },
+      { time: '14:56', kind: 'food', what: '站前買晚餐、零食', place: 'yuzawa' },
+      { time: '15:30', end: '16:08', kind: 'bus', bus: 'up', what: '巴士　越後湯澤 → 苗場', note: '¥700，可以刷卡。車上不能換開大鈔', place: 'yuzawa' },
+      { when: '傍晚', kind: 'do', what: '金六租雪具', note: '只收現金，要帶證件。來不及就 2/21 早上租', place: 'kinroku' },
     ],
   },
   {
