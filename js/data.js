@@ -37,6 +37,7 @@ export const PLACES = {
   villa: { map: 'tokyo', cat: 'stay', name: 'Villa Fontaine 東京上野御徒町', short: 'Villa Fontaine', lat: 35.7054, lon: 139.7818, note: '雙床、私人衛浴', tel: '03-5833-5550', ja: 'ヴィラフォンテーヌ東京上野御徒町', addr: '東京都台東区小島2-4-4' },
   lio: { map: 'tokyo', cat: 'stay', name: 'LIO HOTEL 東京日暮里', short: 'LIO', lat: 35.73147, lon: 139.7685, note: '雙床、附陽台' },
   victoria: { map: 'tokyo', cat: 'shop', name: 'Victoria 御茶ノ水本店', short: 'Victoria', lat: 35.694909, lon: 139.762531, note: '滑雪、單板用品。平日和週六 11:00–20:00，可免稅', tel: '03-3295-2955' },
+  uniqlo: { map: 'tokyo', cat: 'shop', name: 'UNIQLO 御徒町店', short: 'UNIQLO', lat: 35.7073638, lon: 139.774273, note: '每天 10:00–21:00，可免稅。御徒町站旁邊', tel: '050-3096-4811', ja: 'ユニクロ 御徒町店', addr: '東京都台東区上野3-27-12 御徒町吉池本店ビル' },
   ueno: { map: 'tokyo', cat: 'bus', icon: 'train', name: '上野站', short: '上野', lat: 35.71378, lon: 139.77732, note: '新幹線到越後湯澤從這裡搭' },
   keisei: { map: 'tokyo', cat: 'bus', icon: 'train', name: '京成上野站', short: '京成上野', lat: 35.7109, lon: 139.7735, note: 'Skyliner 終點站' },
   okachimachi: { map: 'tokyo', cat: 'bus', icon: 'train', name: '御徒町站', short: '御徒町', lat: 35.70746, lon: 139.7745, note: 'JR 山手線、京濱東北線' },
@@ -113,11 +114,12 @@ export const DAYS = [
     ],
   },
   {
-    date: '2027-02-24', title: '苗場回上野', area: 'naeba',
+    date: '2027-02-24', title: '苗場回上野、逛 UNIQLO', area: 'naeba',
     items: [
       { when: '上午', kind: 'ski', what: '想滑的話可以再滑半天', note: '雪票和雪具都要另外加', place: 'slope' },
       { time: '14:15', end: '14:58', kind: 'bus', bus: 'down', what: '巴士　苗場 → 越後湯澤', note: '¥700，可以刷卡', place: 'busPrince' },
       { time: '15:12', end: '16:22', kind: 'train', what: '新幹線　越後湯澤 → 上野', place: 'yuzawa' },
+      { when: '晚上', kind: 'do', what: '逛 UNIQLO 御徒町店', note: '先回飯店放行李，大約 17:30 到。開到 21:00。帶護照，免稅品隔天要帶到機場辦退稅', place: 'uniqlo', status: 'tentative' },
     ],
   },
   {

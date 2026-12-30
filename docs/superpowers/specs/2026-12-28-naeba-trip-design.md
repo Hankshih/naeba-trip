@@ -111,7 +111,7 @@
 | 2/21 日 | 滑雪 | |
 | 2/22 一 | 滑雪 | |
 | 2/23 二 | 滑雪，日本國定假日，人比較多 | |
-| 2/24 三 | 巴士 苗場王子飯店前 14:15 → 越後湯澤 14:58；新幹線 15:12 → 上野 16:22；住 Villa Fontaine 上野御徒町 | 巴士已查正本，飯店暫定 |
+| 2/24 三 | 巴士 苗場王子飯店前 14:15 → 越後湯澤 14:58；新幹線 15:12 → 上野 16:22；晚上逛 UNIQLO 御徒町店（暫定，10:00–21:00）；住 Villa Fontaine 上野御徒町 | 巴士已查正本，飯店暫定 |
 | 2/25 四 | Skyliner 到成田；IT281 成田 13:00 → 高雄 16:40 | 航班已買，時間照近期週四班表 |
 
 後備班次：
@@ -235,3 +235,5 @@ README.md               怎麼預覽、怎麼改行程、怎麼發布
 - 飯店日文地址、電話（2026/12/29 查）：https://www.jalan.net/yad361698/ 、https://www.jalan.net/yad380759/ 、https://jp.trip.com/hotels/yuzawa-hotel-detail-9432122/naeba-musashi/
 - 金六地址：https://kin611.com/rental/access/
 - 駐日代表處急難電話：https://www.boca.gov.tw/sp-foof-countrycp-03-29-77969-03-1.html
+- UNIQLO 御徒町店營業時間、地址（2026/12/30 查）：https://mitsui-shopping-park.com/urban/yoshiike/store/600358.html 、https://www.navitime.co.jp/category/0401008/13106/
+- 免稅新制，出國時才退稅（2026/12/30 查）：https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html
