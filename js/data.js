@@ -58,6 +58,8 @@ export const BUSES = {
   up: {
     table: 'holiday', from: '越後湯澤站', to: '苗場王子飯店前', fare: 700,
     runs: [
+      { dep: '14:15', arr: '15:00', type: '急行' },
+      { dep: '14:25', arr: '15:03', type: '普通' },
       { dep: '15:30', arr: '16:08', type: '普通' },
       { dep: '16:45', arr: '17:23', type: '普通' },
       { dep: '17:15', arr: '17:53', type: '普通' },
@@ -89,7 +91,7 @@ export const DAYS = [
     items: [
       { when: '早上', kind: 'do', what: '行李寄放在上野站', place: 'ueno' },
       { time: '11:00', kind: 'do', what: '御茶水買護甲、手套、安全帽', note: '先去 Victoria，11:00 開門。最晚 13:00 離開，回上野拿行李', place: 'victoria' },
-      { time: '13:46', end: '14:56', kind: 'train', what: '新幹線 とき 323　上野 → 越後湯澤', note: '自由席 ¥6,160。沒趕上就搭 14:46 或 15:46。2 月版時刻表出來要再核對', place: 'ueno', status: 'todo' },
+      { time: '13:46', end: '14:56', kind: 'train', what: '新幹線 とき 323　上野 → 越後湯澤', note: '訂指定席，¥6,690。1/20 台灣早上 9:00 開賣。早點逛完可搭 12:46，沒趕上搭 14:46 或 15:46。訂票前再核對時刻', place: 'ueno', status: 'todo' },
       { time: '14:56', kind: 'food', what: '站前買晚餐、零食', place: 'yuzawa' },
       { time: '15:30', end: '16:08', kind: 'bus', bus: 'up', what: '巴士　越後湯澤 → 苗場', note: '¥700，可以刷卡。車上不能換開大鈔', place: 'yuzawa' },
       { when: '傍晚', kind: 'do', what: '金六租雪具', note: '只收現金，要帶證件。來不及就 2/21 早上租', place: 'kinroku' },
