@@ -90,7 +90,7 @@ export const DAYS = [
     date: '2027-02-20', title: '買裝備、到苗場', area: 'naeba',
     items: [
       { when: '早上', kind: 'do', what: '行李寄放在上野站', place: 'ueno' },
-      { time: '11:00', kind: 'do', what: '御茶水買護甲、手套、安全帽', note: '先去 Victoria，11:00 開門。最晚 13:00 離開，回上野拿行李', place: 'victoria' },
+      { time: '11:00', kind: 'do', what: '御茶水買護甲、手套、安全帽', note: '先去 Victoria，11:00 開門。12:45 離開店裡，最晚 13:00。到上野拿行李、上車約要 50 分', place: 'victoria' },
       { time: '13:46', end: '14:56', kind: 'train', what: '新幹線 とき 323　上野 → 越後湯澤', note: '訂指定席，¥6,690。1/20 台灣早上 9:00 開賣。早點逛完可搭 12:46，沒趕上搭 14:46 或 15:46。訂票前再核對時刻', place: 'ueno', status: 'todo' },
       { time: '14:56', kind: 'food', what: '站前買晚餐、零食', place: 'yuzawa' },
       { time: '15:30', end: '16:08', kind: 'bus', bus: 'up', what: '巴士　越後湯澤 → 苗場', note: '¥700，可以刷卡。車上不能換開大鈔', place: 'yuzawa' },
