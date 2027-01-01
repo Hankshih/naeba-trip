@@ -1,6 +1,6 @@
-import { CHECKLIST, DAYS, TRIP } from '../data.js';
+import { CHECKLIST, DAYS, PAYS, PAY_TIP, TRIP } from '../data.js';
 import { load, save, isBroken } from '../store.js';
-import { parseAmount, parseRate, toTwd, sumLedger } from '../logic.js';
+import { parseAmount, parseRate, toTwd, sumLedger, payName } from '../logic.js';
 import { esc, md, week, stamp, hero, head } from '../ui.js';
 
 let part = 'check';
@@ -34,6 +34,7 @@ const twdText = (amount, cur, rate) => {
 function ledgerHtml(ctx, error, draft = {}) {
   const list = load('ledger', []), rate = load('rate', TRIP.rate), rateAt = load('rateAt', null);
   const { total, byDay } = sumLedger(list, rate);
+  const pay = draft.pay ?? list.at(-1)?.pay ?? ''; // 預設跟上一筆一樣
   const v = k => esc(draft[k] ?? '');
   return `
     <div class="sum">總計<b>NT$ ${money(total)}</b></div>
@@ -44,11 +45,13 @@ function ledgerHtml(ctx, error, draft = {}) {
       <label>金額<input name="amount" inputmode="decimal" autocomplete="off" value="${v('amount')}"></label>
       <label>幣別<select name="cur"><option value="JPY">日圓</option><option value="TWD"${draft.cur === 'TWD' ? ' selected' : ''}>台幣</option></select></label>
       <p class="wide twd" id="twd" aria-live="polite">${twdText(draft.amount, draft.cur, rate)}</p>
+      <label class="wide">付款<select name="pay"><option value="">沒記</option>${PAYS.map(p => `<option value="${p.id}"${p.id === pay ? ' selected' : ''}>${p.name}</option>`).join('')}</select></label>
+      <p class="wide">${PAY_TIP}</p>
       ${error ? `<p class="err" role="alert">${error}</p>` : ''}
       <button class="btn solid wide" type="submit">記一筆</button>
     </form>
     ${Object.keys(byDay).sort().map(d => `${head(`${md(d)}（${week(d)}）`, `<span class="n">NT$ ${money(byDay[d])}</span>`)}<div class="card">${list.filter(x => x.date === d).map(x => `
-      <div class="row"><div class="what"><b>${esc(x.what)}</b><p>${esc(x.cat)}${x.cur === 'JPY' ? `，約 NT$ ${money(toTwd(x, rate))}` : ''}</p></div>
+      <div class="row"><div class="what"><b>${esc(x.what)}</b><p>${esc(x.cat)}，付款：${payName(x.pay, PAYS)}${x.cur === 'JPY' ? `，約 NT$ ${money(toTwd(x, rate))}` : ''}</p></div>
       <div class="amt">${x.cur === 'JPY' ? '¥' : 'NT$ '}${money(x.amount)}</div><button class="x" type="button" data-del="${x.id}" aria-label="刪除 ${esc(x.what)}">刪除</button></div>`).join('')}</div>`).join('')}
     ${head('匯率')}<form id="rate" class="add"><label>1 日圓等於多少台幣<input name="r" inputmode="decimal" value="${rate}"></label><button class="btn ink" type="submit">更新</button></form>
     <div class="btns"><button class="btn" type="button" data-rate>用今天匯率</button></div>
@@ -139,8 +142,8 @@ export function render(root, ctx, error, draft) {
       const amount = parseAmount(f.amount);
       if (!f.what.trim()) return again('請填項目。', f);
       if (!amount) return again('金額要填大於 0 的數字。', f);
-      keep('ledger', [...load('ledger', []), { id: Date.now().toString(36), date: f.date, what: f.what.trim(), amount, cur: f.cur, cat: f.cat }]);
-      again(undefined, { date: f.date, cat: f.cat, cur: f.cur });
+      keep('ledger', [...load('ledger', []), { id: Date.now().toString(36), date: f.date, what: f.what.trim(), amount, cur: f.cur, cat: f.cat, ...(f.pay && { pay: f.pay }) }]);
+      again(undefined, { date: f.date, cat: f.cat, cur: f.cur, pay: f.pay });
     }
   };
 }

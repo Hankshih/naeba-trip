@@ -62,6 +62,13 @@ test('記帳換成台幣後加總', () => {
   assert.deepEqual(L.sumLedger(list, 0.21), { total: 405, byDay: { '2027-02-20': 300, '2027-02-21': 105 } });
 });
 
+test('付款方式：舊紀錄沒有 pay，顯示沒記', () => {
+  const pays = [{ id: 'cash', name: '現金' }];
+  assert.equal(L.payName('cash', pays), '現金');
+  assert.equal(L.payName(undefined, pays), '沒記');
+  assert.equal(L.payName('', pays), '沒記');
+});
+
 test('地圖座標和距離', () => {
   const b = { w: 138.745, e: 138.835, s: 36.775, n: 36.965 };
   assert.deepEqual(L.project(b, b.n, b.w), { x: 0, y: 0 });

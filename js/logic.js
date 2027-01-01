@@ -51,6 +51,8 @@ export function parseRate(json) {
   return Number.isFinite(r) && r > 0 ? Math.round(r * 1e4) / 1e4 : null;
 }
 export const toTwd = (x, rate) => (x.cur === 'JPY' ? x.amount * rate : x.amount);
+// 舊紀錄沒有 pay，也算沒記
+export const payName = (id, pays) => pays.find(p => p.id === id)?.name || '沒記';
 export function sumLedger(list, rate) {
   const byDay = {};
   let total = 0;
