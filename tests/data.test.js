@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { BUYS, PACK, TRIP, HOLIDAYS, PLACES, STAYS, BUSES, DAYS, SKI, CONTACTS, CHECKLIST, MAPS, CATS, PAPERS, PHRASES } from '../js/data.js';
+import { BACKUP, BUYS, PACK, TRIP, HOLIDAYS, PLACES, STAYS, BUSES, DAYS, SKI, CONTACTS, CHECKLIST, MAPS, CATS, PAPERS, PHRASES } from '../js/data.js';
 import { ICONS, iconOf } from '../js/icons.js';
 import { tableFor, packFor, daysBetween, project } from '../js/logic.js';
 
@@ -50,6 +50,22 @@ test('巴士用對平日或假日班表，要搭的那班真的存在', () => {
     assert.ok(r.dep < r.arr);
     if (i) assert.ok(r.dep > b.runs[i - 1].dep);
   });
+});
+
+test('停駛備案：三個滑雪日都有班表，時間照順序', () => {
+  const ski = DAYS.filter(d => d.ski).map(d => tableFor(d.date, HOLIDAYS));
+  assert.deepEqual(ski, ['holiday', 'weekday', 'holiday']);
+  for (const k of ski) assert.ok(BACKUP.tables[k].go.length && BACKUP.tables[k].back.length);
+  for (const t of Object.values(BACKUP.tables)) {
+    assert.ok(t.pdf.startsWith('https://'));
+    for (const runs of [t.go, t.back]) runs.forEach((r, i) => {
+      assert.match(r.dep, HHMM);
+      assert.match(r.arr, HHMM);
+      assert.ok(r.dep < r.arr, r.dep);
+      if (i) assert.ok(r.dep > runs[i - 1].dep, r.dep);
+    });
+    assert.equal(t.back.at(-1).dep, '18:58');
+  }
 });
 
 test('地點都在地圖範圍內，分類存在', () => {

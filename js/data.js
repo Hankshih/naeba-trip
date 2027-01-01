@@ -85,6 +85,54 @@ export const BUYS = [
   { by: '2027-02-17', what: 'JCB 日本 eSIM，7 天吃到飽', note: '在 MyJapan+ by JCB App 註冊時一起買，¥1,830。要用台灣發行的 JCB 卡和能收簡訊的台灣門號。先買好、裝好，兌換碼到日本再輸入', link: { name: '看說明', url: 'https://www.specialoffers.jcb/zh-tw/myjapan-app/' } },
 ];
 
+// ドラゴンドラ停駛時，改搭巴士去神樂。南越後交通 2026/12/11 改正，只放早上去、下午回的班次
+export const BACKUP = {
+  from: '苗場王子飯店前', to: 'かぐら三俣スキー場前',
+  steps: [
+    { what: '先看神樂有沒有開', note: '風大時神樂也可能停', link: { name: '神樂纜車', url: 'https://www.princehotels.co.jp/ski/kagura/winter/lift/' } },
+    { what: '有開，就搭巴士去かぐら三俣', note: '在苗場王子飯店前上車' },
+  ],
+  fare: { what: '車資', note: '今年的票價，還有憑雪票能不能免費，都還沒查到。上車前先問', status: 'todo' },
+  tables: {
+    holiday: {
+      pdf: 'https://www.minamiechigo.co.jp/pdf/muikamachi/jikoku/holiday/crystalR8-12-all-h.pdf',
+      go: [
+        { dep: '08:35', arr: '08:59', type: '急行' },
+        { dep: '09:00', arr: '09:19', type: '普通' },
+        { dep: '09:25', arr: '09:44', type: '普通' },
+        { dep: '09:35', arr: '09:59', type: '急行' },
+        { dep: '10:10', arr: '10:34', type: '急行' },
+        { dep: '10:45', arr: '11:04', type: '普通' },
+      ],
+      back: [
+        { dep: '15:33', arr: '16:00', type: '急行' },
+        { dep: '15:48', arr: '16:08', type: '普通' },
+        { dep: '15:58', arr: '16:25', type: '急行' },
+        { dep: '16:43', arr: '17:10', type: '急行' },
+        { dep: '17:03', arr: '17:23', type: '普通' },
+        { dep: '17:33', arr: '17:53', type: '普通' },
+        { dep: '18:58', arr: '19:18', type: '普通' },
+      ],
+    },
+    weekday: {
+      pdf: 'https://www.minamiechigo.co.jp/pdf/muikamachi/jikoku/weekday/crystalR8-12-all-w.pdf',
+      go: [
+        { dep: '09:25', arr: '09:44', type: '普通' },
+        { dep: '09:35', arr: '09:59', type: '急行' },
+        { dep: '10:10', arr: '10:34', type: '急行' },
+        { dep: '10:45', arr: '11:04', type: '普通' },
+      ],
+      back: [
+        { dep: '15:33', arr: '16:00', type: '急行' },
+        { dep: '15:48', arr: '16:08', type: '普通' },
+        { dep: '15:58', arr: '16:25', type: '急行' },
+        { dep: '17:33', arr: '17:53', type: '普通' },
+        { dep: '18:58', arr: '19:18', type: '普通' },
+      ],
+    },
+  },
+};
+
 export const DAYS = [
   {
     date: '2027-02-19', title: '飛東京', area: 'tokyo',

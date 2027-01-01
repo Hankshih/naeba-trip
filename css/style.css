@@ -84,7 +84,8 @@ main > .err, .err { color: var(--red-text); font-weight: 700; font-size: 15px; }
 /* 巴士班次 */
 .runs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: solid var(--ink); border-width: 1px 0; }
 .runs div { padding: 10px 0 12px; text-align: center; font-size: 14px; line-height: 20px; }
-.runs div + div { border-left: 1px solid var(--ink); }
+.runs div:not(:nth-child(4n + 1)) { border-left: 1px solid var(--ink); }
+.runs div:nth-child(n + 5) { border-top: 1px solid var(--ink); }
 .runs .on { background: var(--yellow); }
 .runs b { display: block; font: 24px/32px var(--num); }
 .runs strong { display: block; }

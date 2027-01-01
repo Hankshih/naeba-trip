@@ -1,9 +1,8 @@
 import { DAYS, STAYS, BUSES, BUS_PDF, PLACES } from '../data.js';
 import { daysBetween } from '../logic.js';
-import { tag, nav, tel, md, hero, head, split, jaCard, btns, paperBtns, subTabs } from '../ui.js';
+import { tag, nav, tel, md, hero, head, split, jaCard, btns, paperBtns, subTabs, TABLE, runsGrid } from '../ui.js';
 
 const RIDES = ['flight', 'train', 'bus'];
-const TABLE = { holiday: '假日班表', weekday: '平日班表' };
 
 // 有時間就排成「上野 11:02 → 越後湯澤 12:08」
 function ride(r, i) {
@@ -18,7 +17,7 @@ function bus(id, b) {
   const mine = day?.items.find(i => i.bus === id).time;
   return `${head(`巴士往${b.to.replace(/站$/, '')}`)}
     <p>${day ? md(day.date) + ' ' : ''}${TABLE[b.table]}，¥${b.fare}。${b.from}上車</p>
-    <div class="runs">${b.runs.map(r => `<div${r.dep === mine ? ' class="on"' : ''}><b>${r.dep}</b>${r.arr} 到<strong>${r.type}</strong></div>`).join('')}</div>`;
+    ${runsGrid(b.runs, r => r.dep === mine)}`;
 }
 
 export function render(root) {

@@ -27,6 +27,9 @@ export const cnRange = (a, b) => {
 
 export const jaCard = id => `<button class="btn" type="button" data-place="${id}">日文地址</button>`;
 export const linkBtn = l => `<a class="btn" target="_blank" rel="noopener" href="${esc(l.url)}">${esc(l.name)}</a>`;
+export const TABLE = { holiday: '假日班表', weekday: '平日班表' };
+// 一格一班車。mark 說哪一班要標黃底，note 是多加的字
+export const runsGrid = (runs, mark, note = '') => `<div class="runs">${runs.map(r => `<div${mark(r) ? ' class="on"' : ''}><b>${r.dep}</b>${r.arr} 到<strong>${r.type}${mark(r) ? note : ''}</strong></div>`).join('')}</div>`;
 // 一排按鈕，沒有按鈕就不留空位
 export const btns = (...parts) => { const s = parts.filter(Boolean).join(''); return s && `<div class="btns">${s}</div>`; };
 export const paperBtns = (ids = []) => ids.map(id => `<button class="btn" type="button" data-paper="${id}">${esc(PAPERS.find(p => p.id === id).name)}</button>`).join('');
