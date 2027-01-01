@@ -48,6 +48,11 @@ test('金額只收大於 0 的數字', () => {
   for (const bad of ['', '0', '-5', 'abc', ' ']) assert.equal(L.parseAmount(bad), null);
 });
 
+test('匯率網站的內容看得懂才用，取到小數 4 位', () => {
+  assert.equal(L.parseRate({ result: 'success', rates: { TWD: 0.203594 } }), 0.2036);
+  for (const bad of [null, {}, { result: 'error', rates: { TWD: 0.2 } }, { result: 'success' }, { result: 'success', rates: { TWD: 0 } }, { result: 'success', rates: { TWD: '0.2' } }]) assert.equal(L.parseRate(bad), null);
+});
+
 test('記帳換成台幣後加總', () => {
   const list = [
     { date: '2027-02-20', amount: 1000, cur: 'JPY' },
@@ -55,6 +60,13 @@ test('記帳換成台幣後加總', () => {
     { date: '2027-02-21', amount: 500, cur: 'JPY' },
   ];
   assert.deepEqual(L.sumLedger(list, 0.21), { total: 405, byDay: { '2027-02-20': 300, '2027-02-21': 105 } });
+});
+
+test('付款方式：舊紀錄沒有 pay，顯示沒記', () => {
+  const pays = [{ id: 'cash', name: '現金' }];
+  assert.equal(L.payName('cash', pays), '現金');
+  assert.equal(L.payName(undefined, pays), '沒記');
+  assert.equal(L.payName('', pays), '沒記');
 });
 
 test('地圖座標和距離', () => {

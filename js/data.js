@@ -85,6 +85,54 @@ export const BUYS = [
   { by: '2027-02-17', what: 'JCB 日本 eSIM，7 天吃到飽', note: '在 MyJapan+ by JCB App 註冊時一起買，¥1,830。要用台灣發行的 JCB 卡和能收簡訊的台灣門號。先買好、裝好，兌換碼到日本再輸入', link: { name: '看說明', url: 'https://www.specialoffers.jcb/zh-tw/myjapan-app/' } },
 ];
 
+// ドラゴンドラ停駛時，改搭巴士去神樂。南越後交通 2026/12/11 改正，只放早上去、下午回的班次
+export const BACKUP = {
+  from: '苗場王子飯店前', to: 'かぐら三俣スキー場前',
+  steps: [
+    { what: '先看神樂有沒有開', note: '風大時神樂也可能停', link: { name: '神樂纜車', url: 'https://www.princehotels.co.jp/ski/kagura/winter/lift/' } },
+    { what: '有開，就搭巴士去かぐら三俣', note: '在苗場王子飯店前上車' },
+  ],
+  fare: { what: '車資', note: '今年的票價，還有憑雪票能不能免費，都還沒查到。上車前先問', status: 'todo' },
+  tables: {
+    holiday: {
+      pdf: 'https://www.minamiechigo.co.jp/pdf/muikamachi/jikoku/holiday/crystalR8-12-all-h.pdf',
+      go: [
+        { dep: '08:35', arr: '08:59', type: '急行' },
+        { dep: '09:00', arr: '09:19', type: '普通' },
+        { dep: '09:25', arr: '09:44', type: '普通' },
+        { dep: '09:35', arr: '09:59', type: '急行' },
+        { dep: '10:10', arr: '10:34', type: '急行' },
+        { dep: '10:45', arr: '11:04', type: '普通' },
+      ],
+      back: [
+        { dep: '15:33', arr: '16:00', type: '急行' },
+        { dep: '15:48', arr: '16:08', type: '普通' },
+        { dep: '15:58', arr: '16:25', type: '急行' },
+        { dep: '16:43', arr: '17:10', type: '急行' },
+        { dep: '17:03', arr: '17:23', type: '普通' },
+        { dep: '17:33', arr: '17:53', type: '普通' },
+        { dep: '18:58', arr: '19:18', type: '普通' },
+      ],
+    },
+    weekday: {
+      pdf: 'https://www.minamiechigo.co.jp/pdf/muikamachi/jikoku/weekday/crystalR8-12-all-w.pdf',
+      go: [
+        { dep: '09:25', arr: '09:44', type: '普通' },
+        { dep: '09:35', arr: '09:59', type: '急行' },
+        { dep: '10:10', arr: '10:34', type: '急行' },
+        { dep: '10:45', arr: '11:04', type: '普通' },
+      ],
+      back: [
+        { dep: '15:33', arr: '16:00', type: '急行' },
+        { dep: '15:48', arr: '16:08', type: '普通' },
+        { dep: '15:58', arr: '16:25', type: '急行' },
+        { dep: '17:33', arr: '17:53', type: '普通' },
+        { dep: '18:58', arr: '19:18', type: '普通' },
+      ],
+    },
+  },
+};
+
 export const DAYS = [
   {
     date: '2027-02-19', title: '飛東京', area: 'tokyo',
@@ -141,12 +189,13 @@ export const DAYS = [
 
 export const SKI = {
   ticket: { what: 'Mt.Naeba 1 日券，每人 3 張', note: '兩人的都買好了。一人一天一張，苗場和神樂都能滑。兌換方式出發前確認', status: 'todo', papers: ['lift'] },
-  night: { what: '夜滑', note: '預計開到 2027/3/21，每天幾點到幾點還沒查到', status: 'todo' },
-  gondola: { what: 'ドラゴンドラ（往神樂）', note: '預計開到 2027/3/22。雪票含不含，出發前確認', status: 'todo' },
+  night: { what: '夜滑', note: '17:00–20:30，開到 2027/3/21，天候差會停。1 日券能不能滑夜場還沒確認', status: 'tentative' },
+  gondola: { what: 'ドラゴンドラ（往神樂）', note: 'Mt.Naeba 1 日券可以搭，開到 2027/3/22，強風會停。時間約 8:15–14:30，下行末班 15:30（非官方網站，以現場為準）' },
   lesson: { date: null, what: '教練課一天', note: '哪一天、找誰還沒決定', status: 'todo' },
   rental: { place: 'kinroku', what: '金六イレブン', lines: ['單板加雪靴一天 ¥3,500', '安全帽一天 ¥1,500', '雪靴 29 cm 以上一天加 ¥500', '只收現金，要帶證件'] },
   links: [
     { name: '雪況、雪道圖', url: 'https://www.princehotels.co.jp/ski/naeba/winter/coursemap/' },
+    { name: '即時攝影機', url: 'https://www.princehotels.co.jp/ski/naeba/livecamera/' },
     { name: '苗場官網', url: 'https://www.princehotels.co.jp/ski/naeba/' },
     { name: '神樂官網', url: 'https://www.princehotels.co.jp/ski/kagura/' },
     { name: '金六價目表', url: 'https://kin611.com/rental/price/' },
@@ -203,11 +252,25 @@ export const PHRASES = [
 // Claude 的即時翻譯不能嵌進網頁，只能開 Claude 並帶入這句話：請開啟即時翻譯，幫我和說日文的人對話。我說中文。
 export const TALK = 'https://claude.ai/new?q=%E8%AB%8B%E9%96%8B%E5%95%9F%E5%8D%B3%E6%99%82%E7%BF%BB%E8%AD%AF%EF%BC%8C%E5%B9%AB%E6%88%91%E5%92%8C%E8%AA%AA%E6%97%A5%E6%96%87%E7%9A%84%E4%BA%BA%E5%B0%8D%E8%A9%B1%E3%80%82%E6%88%91%E8%AA%AA%E4%B8%AD%E6%96%87%E3%80%82';
 
+// 記帳的付款方式，id 會存進紀錄，不要改
+export const PAYS = [
+  { id: 'cash', name: '現金' },
+  { id: 'ic', name: '交通卡' },
+  { id: 'card', name: '信用卡' },
+];
+export const PAY_TIP = '金六只收現金。刷卡時選日圓結帳';
+
 export const CHECKLIST = [
   { id: 'own', name: '自己帶', items: ['護照', '雪衣、雪褲', '護目鏡', '保暖內層、雪襪', '日圓現金（金六只收現金）', '信用卡', '充電器、行動電源', '防曬、護唇膏', '常備藥'] },
   { id: 'rent', name: '現場租', items: ['雪板', '雪靴'] },
   { id: 'buy', name: '要買', items: ['護甲（2/20 御茶水）', '手套（2/20 御茶水）', '安全帽（2/20 御茶水）', '暖暖包', '零食（越後湯澤站前）'] },
 ];
+
+// 出門前檢查：ski 滑雪日；leave 退房日（STAYS 的 to 那天）
+export const PACK = {
+  ski: ['雪票', '手套', '護目鏡', '安全帽', '房卡', '手機', '現金', '信用卡', '暖暖包'],
+  leave: ['護照', '錢包', '充電器', '行動電源', '常備藥', '雪衣褲', '手套', '護目鏡'],
+};
 
 export const MAPS = {
   naeba: {

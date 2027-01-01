@@ -16,6 +16,12 @@ export function tableFor(date, holidays = []) {
 export const laterRuns = (runs, dep) => runs.filter(r => r.dep > dep);
 export const stayOn = (date, stays) => stays.find(s => s.from <= date && date < s.to) || null;
 
+// 當天出門前要檢查的東西。滑雪日剛好也退房時，兩份合在一起、不重複
+export const packFor = (day, stays, pack) => [...new Set([
+  ...(day.ski ? pack.ski : []),
+  ...(stays.some(s => s.to === day.date) ? pack.leave : []),
+])];
+
 // at 是日本時間，只有在 time 不是日本時間時才需要寫
 const clock = i => i.at || i.time;
 const over = (i, time, isDone) => isDone(i) || clock(i) < time;
@@ -39,7 +45,14 @@ export function parseAmount(text) {
   const n = Number(String(text).replace(/[,\s]/g, ''));
   return Number.isFinite(n) && n > 0 ? n : null;
 }
+// 匯率網站回傳的內容，抓不到台幣就回 null
+export function parseRate(json) {
+  const r = json?.result === 'success' ? json.rates?.TWD : null;
+  return Number.isFinite(r) && r > 0 ? Math.round(r * 1e4) / 1e4 : null;
+}
 export const toTwd = (x, rate) => (x.cur === 'JPY' ? x.amount * rate : x.amount);
+// 舊紀錄沒有 pay，也算沒記
+export const payName = (id, pays) => pays.find(p => p.id === id)?.name || '沒記';
 export function sumLedger(list, rate) {
   const byDay = {};
   let total = 0;

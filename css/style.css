@@ -84,7 +84,8 @@ main > .err, .err { color: var(--red-text); font-weight: 700; font-size: 15px; }
 /* 巴士班次 */
 .runs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: solid var(--ink); border-width: 1px 0; }
 .runs div { padding: 10px 0 12px; text-align: center; font-size: 14px; line-height: 20px; }
-.runs div + div { border-left: 1px solid var(--ink); }
+.runs div:not(:nth-child(4n + 1)) { border-left: 1px solid var(--ink); }
+.runs div:nth-child(n + 5) { border-top: 1px solid var(--ink); }
 .runs .on { background: var(--yellow); }
 .runs b { display: block; font: 24px/32px var(--num); }
 .runs strong { display: block; }
@@ -154,6 +155,8 @@ form label { font-size: 14px; }
 form input, form select { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; padding: 0; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; background: none; font-size: 17px; }
 form.add { grid-template-columns: 1fr auto; gap: 12px; padding: 10px 20px; border-top: 1px solid var(--ink); }
 form.add ::placeholder { color: var(--ink); opacity: .75; }
+form > p { font-size: 14px; }
+form .twd { min-height: 24px; margin-top: -6px; font-weight: 700; }
 form .err { grid-column: 1 / -1; }
 .sum { padding: 14px 20px 18px; background: var(--yellow); border-bottom: 1px solid var(--ink); font-weight: 700; }
 .sum b { display: block; font: clamp(36px, 13vw, 52px)/60px var(--num); }
