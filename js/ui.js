@@ -26,6 +26,7 @@ export const cnRange = (a, b) => {
 };
 
 export const jaCard = id => `<button class="btn" type="button" data-place="${id}">日文地址</button>`;
+export const linkBtn = l => `<a class="btn" target="_blank" rel="noopener" href="${esc(l.url)}">${esc(l.name)}</a>`;
 // 一排按鈕，沒有按鈕就不留空位
 export const btns = (...parts) => { const s = parts.filter(Boolean).join(''); return s && `<div class="btns">${s}</div>`; };
 export const paperBtns = (ids = []) => ids.map(id => `<button class="btn" type="button" data-paper="${id}">${esc(PAPERS.find(p => p.id === id).name)}</button>`).join('');

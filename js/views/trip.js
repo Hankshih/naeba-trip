@@ -1,25 +1,25 @@
-import { DAYS, PLACES, STAYS, BUSES, SKI, TRIP } from '../data.js';
+import { BUYS, DAYS, PLACES, STAYS, BUSES, SKI, TRIP } from '../data.js';
 import { laterRuns, stayOn, nextIndex, upcoming, untilText, daysBetween } from '../logic.js';
 import { load, save, isBroken } from '../store.js';
 import { weatherLine } from '../weather.js';
-import { tag, nav, week, md, hero, head, split, cnRange, esc, btns, jaCard, paperBtns } from '../ui.js';
+import { tag, nav, week, md, hero, head, split, cnRange, esc, btns, jaCard, paperBtns, linkBtn } from '../ui.js';
 
 let failed = false;
 const keyOf = (date, it) => `${date}:${it.what}`;
 
-const row = ({ when, what, note, later, place, status, next, papers, ja, tick }) => {
+const row = ({ when, what, note, later, place, status, next, papers, ja, link, tick }) => {
   const [name, route] = split(what);
   return `
   <div class="row${next ? ' next' : ''}${tick?.on ? ' done' : ''}">
     <div class="when${/^\d/.test(when) ? '' : ' txt'}">${when}${tick ? `<label class="tick"><input type="checkbox" data-k="${esc(tick.key)}"${tick.on ? ' checked' : ''} aria-label="做完了：${esc(what)}"></label>` : ''}</div>
-    <div class="what"><b>${name}</b>${tag(status)}${route ? `<p class="route">${route}</p>` : ''}${note ? `<p>${note}</p>` : ''}${btns(paperBtns(papers), ja && jaCard(ja))}</div>
+    <div class="what"><b>${name}</b>${tag(status)}${route ? `<p class="route">${route}</p>` : ''}${note ? `<p>${note}</p>` : ''}${btns(paperBtns(papers), link && linkBtn(link), ja && jaCard(ja))}</div>
     ${place ? nav(place) : ''}${later?.length ? `<div class="later"><span>沒趕上</span>${later.map(r => `<span>${r.dep} ${r.type}</span>`).join('')}</div>` : ''}
   </div>`;
 };
 
 function itemRow(it, next, tick) {
   return row({
-    when: it.time || it.when, what: it.what, next, status: it.status, papers: it.papers, tick,
+    when: it.time || it.when, what: it.what, next, status: it.status, papers: it.papers, link: it.link, tick,
     note: [it.end && `${it.end} 到`, it.note].filter(Boolean).join('。'),
     later: it.bus && laterRuns(BUSES[it.bus].runs, it.time),
     place: it.place && PLACES[it.place],
@@ -31,12 +31,21 @@ function todayCard(day, ctx, isDone, stay) {
   const soon = upcoming(day.items, ctx.time, isDone);
   const rows = soon.map(it => {
     const t = it.at || it.time;
-    return row({ when: it.time || it.when, what: it.what, note: t ? untilText(ctx.time, t) : '', papers: it.papers, place: PLACES[it.place] });
+    return row({ when: it.time || it.when, what: it.what, note: t ? untilText(ctx.time, t) : '', papers: it.papers, link: it.link, place: PLACES[it.place] });
   });
   if (!soon.length) rows.push('<div class="row"><div class="what"><b>今天沒有下一個行程了</b></div></div>');
   if (stay) rows.push(row({ when: '今晚', what: PLACES[stay.place].name, place: PLACES[stay.place], ja: PLACES[stay.place].addr && stay.place }));
   return `<section class="now" aria-label="今天">${head('接下來', `<span class="n">${ctx.time}</span>`)}<div class="card">${rows.join('')}</div>
     <div class="row"><a class="btn" href="#papers">票券</a><a class="btn" href="#cards">日文卡</a></div></section>`;
+}
+
+// 出發前要買的東西，剩 7 天內還沒買就標黃底
+function buyCard(ctx, done) {
+  const rows = BUYS.map(b => {
+    const key = `buy:${b.what}`, on = !!done[key];
+    return row({ ...b, when: `${md(b.by)}前`, next: !on && daysBetween(ctx.today, b.by) <= 7, tick: { key, on } });
+  });
+  return `${head('出發前要買')}<div class="card">${rows.join('')}</div>`;
 }
 
 export function render(root, ctx) {
@@ -62,6 +71,7 @@ export function render(root, ctx) {
     ${hero('trip', TRIP.title, `<p class="dates">${cnRange(TRIP.start, TRIP.end)}</p>`, left > 0)}
     <div class="days">${DAYS.map(d => `<button type="button" data-d="${d.date}" aria-pressed="${d === day}" aria-label="${md(d.date)} 星期${week(d.date)}"${d.date === ctx.today ? ' class="today"' : ''}><span>${+d.date.slice(8)}</span><small>${week(d.date)}</small></button>`).join('')}</div>
     ${day.date === ctx.today ? todayCard(day, ctx, isDone, stay) : ''}
+    ${left > 0 ? buyCard(ctx, done) : ''}
     ${head(day.title, left > 0 ? `<span class="n">還有 <em>${left}</em> 天</span>` : '')}
     ${day.note || day.area === 'naeba' ? `<p class="about">${[day.note, day.area === 'naeba' && `苗場天氣：${weatherLine(ctx.weather, day.date) || '沒有這天的資料'}`].filter(Boolean).join('<br>')}</p>` : ''}
     <div class="card">${rows.join('')}</div>

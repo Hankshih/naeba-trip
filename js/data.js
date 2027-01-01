@@ -4,7 +4,7 @@
 export const TRIP = { title: '苗場滑雪', start: '2027-02-19', end: '2027-02-25', rate: 0.21, checked: '2026-12-28' };
 export const HOLIDAYS = ['2027-02-23']; // 平日遇到的日本國定假日，巴士走假日班表
 
-export const CATS = { ski: '雪場', stay: '住宿', rent: '租雪具', eat: '吃飯', spa: '溫泉', bus: '車站、巴士' };
+export const CATS = { ski: '雪場', stay: '住宿', rent: '租雪具', shop: '買裝備', eat: '吃飯', spa: '溫泉', bus: '車站、巴士' };
 
 export const PLACES = {
   slope: { map: 'naeba', cat: 'ski', name: '苗場滑雪場（雪道底）', short: '雪場', lat: 36.7953474, lon: 138.786228, note: '纜車、雪道出發的地方' },
@@ -16,7 +16,7 @@ export const PLACES = {
   tomiyaRental: { map: 'naeba', cat: 'rent', minor: true, name: 'TOMIYA RENTAL', lat: 36.7953131, lon: 138.7870327, note: '在 Tomiya 旁邊，價格沒查到' },
   hiuchi: { map: 'naeba', cat: 'spa', minor: true, name: '火打の湯（日帰りセンター）', short: '火打の湯', lat: 36.7956719, lon: 138.7848437, note: '付費泡湯，雪場旁邊' },
   yukisasa: { map: 'naeba', cat: 'spa', name: '雪ささの湯', short: '雪ささの湯', lat: 36.7887425, lon: 138.795375, note: '日歸溫泉。金六有優惠券' },
-  musashi: { map: 'naeba', cat: 'stay', name: '苗場武藏賓館', short: '武藏', lat: 36.7909285, lon: 138.790294, note: '共用衛浴，不含餐', tel: '025-789-2123', ja: '苗場ムサシ', addr: '新潟県南魚沼郡湯沢町三国222' },
+  musashi: { map: 'naeba', cat: 'stay', name: '苗場武藏賓館', short: '武藏', lat: 36.7909285, lon: 138.790294, note: '共用衛浴，不含餐。入住 15:00–23:00，退房 7:00–10:00，可以放雪具', tel: '025-789-2123', ja: '苗場ムサシ', addr: '新潟県南魚沼郡湯沢町三国222' },
   yamanoyu: { map: 'naeba', cat: 'stay', name: '苗場 山乃湯', short: '山乃湯', lat: 36.789829, lon: 138.7906465, note: '共用衛浴' },
   petit: { map: 'naeba', cat: 'stay', name: 'Petit Hotel 雪ッ子荘', short: 'Petit', lat: 36.7906698, lon: 138.7894683, note: '共用衛浴，到店付款' },
   tomiya: { map: 'naeba', cat: 'stay', name: 'View Resort Inn Tomiya', short: 'Tomiya', lat: 36.7955434, lon: 138.7871115, note: '離雪場最近' },
@@ -36,6 +36,8 @@ export const PLACES = {
   tosei: { map: 'tokyo', cat: 'stay', name: 'Tosei Hotel Cocone 上野御徒町', short: 'Tosei Cocone', lat: 35.70645, lon: 139.77315, note: '雙床、私人衛浴' },
   villa: { map: 'tokyo', cat: 'stay', name: 'Villa Fontaine 東京上野御徒町', short: 'Villa Fontaine', lat: 35.7054, lon: 139.7818, note: '雙床、私人衛浴', tel: '03-5833-5550', ja: 'ヴィラフォンテーヌ東京上野御徒町', addr: '東京都台東区小島2-4-4' },
   lio: { map: 'tokyo', cat: 'stay', name: 'LIO HOTEL 東京日暮里', short: 'LIO', lat: 35.73147, lon: 139.7685, note: '雙床、附陽台' },
+  victoria: { map: 'tokyo', cat: 'shop', name: 'Victoria 御茶ノ水本店', short: 'Victoria', lat: 35.694909, lon: 139.762531, note: '滑雪、單板用品。平日和週六 11:00–20:00，可免稅', tel: '03-3295-2955' },
+  uniqlo: { map: 'tokyo', cat: 'shop', name: 'UNIQLO 御徒町店', short: 'UNIQLO', lat: 35.7073638, lon: 139.774273, note: '每天 10:00–21:00，可免稅。御徒町站旁邊', tel: '050-3096-4811', ja: 'ユニクロ 御徒町店', addr: '東京都台東区上野3-27-12 御徒町吉池本店ビル' },
   ueno: { map: 'tokyo', cat: 'bus', icon: 'train', name: '上野站', short: '上野', lat: 35.71378, lon: 139.77732, note: '新幹線到越後湯澤從這裡搭' },
   keisei: { map: 'tokyo', cat: 'bus', icon: 'train', name: '京成上野站', short: '京成上野', lat: 35.7109, lon: 139.7735, note: 'Skyliner 終點站' },
   okachimachi: { map: 'tokyo', cat: 'bus', icon: 'train', name: '御徒町站', short: '御徒町', lat: 35.70746, lon: 139.7745, note: 'JR 山手線、京濱東北線' },
@@ -57,10 +59,12 @@ export const BUSES = {
   up: {
     table: 'holiday', from: '越後湯澤站', to: '苗場王子飯店前', fare: 700,
     runs: [
-      { dep: '13:10', arr: '13:48', type: '普通' },
-      { dep: '13:35', arr: '14:20', type: '急行' },
       { dep: '14:15', arr: '15:00', type: '急行' },
       { dep: '14:25', arr: '15:03', type: '普通' },
+      { dep: '15:30', arr: '16:08', type: '普通' },
+      { dep: '16:45', arr: '17:23', type: '普通' },
+      { dep: '17:15', arr: '17:53', type: '普通' },
+      { dep: '18:40', arr: '19:18', type: '普通' },
     ],
   },
   down: {
@@ -75,21 +79,31 @@ export const BUSES = {
 };
 export const BUS_PDF = 'https://www.minamiechigo.co.jp/pdf/news/skibus-jikokuhyo.pdf';
 
+// 出發前要買的，出發前顯示在行程頁最上面，打勾就劃掉。by 是建議最晚哪天買（自己抓的，不是官方期限）
+export const BUYS = [
+  { by: '2027-02-12', what: '安達旅平險', note: '加買海外旅遊不便險，兩個人要各自投保。生效時間填出門的時間，最晚出發前 1 小時買完。官方寫專業滑雪不賠，一般滑雪賠不賠先打 0800-656-068 問', link: { name: '去投保', url: 'https://www.chubbtravelinsurance.com.tw/cti/tw-zh/home.html' } },
+  { by: '2027-02-17', what: 'JCB 日本 eSIM，7 天吃到飽', note: '在 MyJapan+ by JCB App 註冊時一起買，¥1,830。要用台灣發行的 JCB 卡和能收簡訊的台灣門號。先買好、裝好，兌換碼到日本再輸入', link: { name: '看說明', url: 'https://www.specialoffers.jcb/zh-tw/myjapan-app/' } },
+];
+
 export const DAYS = [
   {
     date: '2027-02-19', title: '飛東京', area: 'tokyo',
     items: [
       { time: '14:25', at: '15:25', end: '18:30', kind: 'flight', what: '酷航 TR874　桃園 → 成田', note: '起飛是台灣時間，抵達是日本時間。照近期班表，要跟訂位紀錄核對', status: 'todo', papers: ['out'] },
+      { when: '入境後', kind: 'do', what: '開通 JCB eSIM', note: '輸入兌換碼就開始算 7 天，再把行動數據切到 Japan SIM' },
       { when: '入境後', kind: 'train', what: 'Skyliner　成田 → 京成上野', note: '來回票已買，約 45 分', place: 'keisei', papers: ['vjw', 'skyliner'] },
+      { when: '晚上', kind: 'do', what: '買日本落地保險', note: '東京海上，今天就要買：隔天 0:00 才生效，明天開始才有保障。保到 2/25 是 6 天 ¥3,820，滑雪受傷也賠。人在日本才能買，入境第 5 天截止', link: { name: '去投保', url: 'https://tokiomarinenichido.jp/zh-hant/china2/' } },
     ],
   },
   {
-    date: '2027-02-20', title: '上野到苗場', area: 'naeba',
+    date: '2027-02-20', title: '買裝備、到苗場', area: 'naeba',
     items: [
-      { time: '11:02', end: '12:08', kind: 'train', what: '新幹線 たにがわ 85　上野 → 越後湯澤', note: '自由席 ¥6,160', place: 'ueno' },
-      { time: '12:08', kind: 'food', what: '站前午餐、買零食', place: 'yuzawa' },
-      { time: '13:10', end: '13:48', kind: 'bus', bus: 'up', what: '巴士　越後湯澤 → 苗場', note: '¥700，可以刷卡。車上不能換開大鈔', place: 'yuzawa' },
-      { when: '下午', kind: 'do', what: '金六租雪具', note: '只收現金，要帶證件', place: 'kinroku' },
+      { when: '早上', kind: 'do', what: '行李寄放在上野站', place: 'ueno' },
+      { time: '11:00', kind: 'do', what: '御茶水買護甲、手套、安全帽', note: '先去 Victoria，11:00 開門。12:45 離開店裡，最晚 13:00。到上野拿行李、上車約要 50 分', place: 'victoria' },
+      { time: '13:46', end: '14:56', kind: 'train', what: '新幹線 とき 323　上野 → 越後湯澤', note: '訂指定席，¥6,690。1/20 台灣早上 9:00 開賣。早點逛完可搭 12:46，沒趕上搭 14:46 或 15:46。訂票前再核對時刻', place: 'ueno', status: 'todo' },
+      { time: '14:56', kind: 'food', what: '站前買晚餐、零食', place: 'yuzawa' },
+      { time: '15:30', end: '16:08', kind: 'bus', bus: 'up', what: '巴士　越後湯澤 → 苗場', note: '¥700，可以刷卡。車上不能換開大鈔', place: 'yuzawa' },
+      { when: '傍晚', kind: 'do', what: '金六租雪具', note: '只收現金，要帶證件。來不及就 2/21 早上租', place: 'kinroku' },
     ],
   },
   {
@@ -108,11 +122,12 @@ export const DAYS = [
     ],
   },
   {
-    date: '2027-02-24', title: '苗場回上野', area: 'naeba',
+    date: '2027-02-24', title: '苗場回上野、逛 UNIQLO', area: 'naeba',
     items: [
       { when: '上午', kind: 'ski', what: '想滑的話可以再滑半天', note: '雪票和雪具都要另外加', place: 'slope' },
       { time: '14:15', end: '14:58', kind: 'bus', bus: 'down', what: '巴士　苗場 → 越後湯澤', note: '¥700，可以刷卡', place: 'busPrince' },
       { time: '15:12', end: '16:22', kind: 'train', what: '新幹線　越後湯澤 → 上野', place: 'yuzawa' },
+      { when: '晚上', kind: 'do', what: '逛 UNIQLO 御徒町店', note: '先回飯店放行李，大約 17:30 到。開到 21:00。帶護照，免稅品隔天要帶到機場辦退稅', place: 'uniqlo', status: 'tentative' },
     ],
   },
   {
@@ -125,7 +140,7 @@ export const DAYS = [
 ];
 
 export const SKI = {
-  ticket: { what: 'Mt.Naeba 1 日券 3 張', note: '一天一張，苗場和神樂都能滑。完美行買的，兌換方式出發前確認', status: 'todo', papers: ['lift'] },
+  ticket: { what: 'Mt.Naeba 1 日券，每人 3 張', note: '兩人的都買好了。一人一天一張，苗場和神樂都能滑。兌換方式出發前確認', status: 'todo', papers: ['lift'] },
   night: { what: '夜滑', note: '預計開到 2027/3/21，每天幾點到幾點還沒查到', status: 'todo' },
   gondola: { what: 'ドラゴンドラ（往神樂）', note: '預計開到 2027/3/22。雪票含不含，出發前確認', status: 'todo' },
   lesson: { date: null, what: '教練課一天', note: '哪一天、找誰還沒決定', status: 'todo' },
@@ -146,7 +161,7 @@ export const CONTACTS = [
   { name: '金六イレブン（中文）', tel: '080-4322-3726' },
   { name: '南越後交通 湯澤營業所', tel: '025-784-3321' },
   { name: '離雪場最近的診所', status: 'todo' },
-  { name: '旅遊保險', status: 'todo' },
+  { name: '安達海外急難救助', tel: '+886-2-2326-6758', note: '24 小時' },
   { name: '駐日代表處急難救助', tel: '080-1009-7179', note: '只限急難。另一支 080-1009-7436' },
 ];
 
@@ -189,9 +204,9 @@ export const PHRASES = [
 export const TALK = 'https://claude.ai/new?q=%E8%AB%8B%E9%96%8B%E5%95%9F%E5%8D%B3%E6%99%82%E7%BF%BB%E8%AD%AF%EF%BC%8C%E5%B9%AB%E6%88%91%E5%92%8C%E8%AA%AA%E6%97%A5%E6%96%87%E7%9A%84%E4%BA%BA%E5%B0%8D%E8%A9%B1%E3%80%82%E6%88%91%E8%AA%AA%E4%B8%AD%E6%96%87%E3%80%82';
 
 export const CHECKLIST = [
-  { id: 'own', name: '自己帶', items: ['護照', '雪衣、雪褲', '手套', '護目鏡', '保暖內層、雪襪', '日圓現金（金六只收現金）', '信用卡', '上網卡或漫遊', '充電器、行動電源', '防曬、護唇膏', '常備藥'] },
-  { id: 'rent', name: '現場租', items: ['雪板', '雪靴', '安全帽'] },
-  { id: 'buy', name: '要買', items: ['暖暖包', '零食（越後湯澤站前）'] },
+  { id: 'own', name: '自己帶', items: ['護照', '雪衣、雪褲', '護目鏡', '保暖內層、雪襪', '日圓現金（金六只收現金）', '信用卡', '充電器、行動電源', '防曬、護唇膏', '常備藥'] },
+  { id: 'rent', name: '現場租', items: ['雪板', '雪靴'] },
+  { id: 'buy', name: '要買', items: ['護甲（2/20 御茶水）', '手套（2/20 御茶水）', '安全帽（2/20 御茶水）', '暖暖包', '零食（越後湯澤站前）'] },
 ];
 
 export const MAPS = {

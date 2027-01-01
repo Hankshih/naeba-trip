@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { TRIP, HOLIDAYS, PLACES, STAYS, BUSES, DAYS, SKI, CONTACTS, CHECKLIST, MAPS, CATS, PAPERS, PHRASES } from '../js/data.js';
+import { BUYS, TRIP, HOLIDAYS, PLACES, STAYS, BUSES, DAYS, SKI, CONTACTS, CHECKLIST, MAPS, CATS, PAPERS, PHRASES } from '../js/data.js';
 import { ICONS, iconOf } from '../js/icons.js';
 import { tableFor, daysBetween, project } from '../js/logic.js';
 
@@ -65,6 +65,11 @@ test('聯絡方式有電話，沒有的要標待確認', () => {
   for (const c of CONTACTS) assert.ok(c.tel || c.status === 'todo', c.name);
   assert.ok(SKI.links.every(l => l.url.startsWith('https://')));
   assert.ok(CHECKLIST.every(g => g.items.length && new Set(g.items).size === g.items.length));
+});
+
+test('要買的東西都在出發前，連結是 https', () => {
+  for (const b of BUYS) assert.ok(b.what && b.by < TRIP.start, b.what);
+  for (const x of [...BUYS, ...DAYS.flatMap(d => d.items)]) if (x.link) assert.ok(x.link.name && x.link.url.startsWith('https://'), x.what);
 });
 
 test('沒有 email，也沒有像訂位代號的文字', () => {

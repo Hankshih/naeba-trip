@@ -94,7 +94,7 @@ main > .err, .err { color: var(--red-text); font-weight: 700; font-size: 15px; }
 .seg button, .seg a { flex: 1; min-height: 52px; display: flex; align-items: center; justify-content: center; border: 0; background: none; font-size: 19px; font-weight: 500; text-decoration: none; }
 .seg [aria-pressed=true], .seg [aria-current] { background: var(--ink); color: var(--paper); }
 /* 地圖用原本的顏色，要看得清楚；圖釘顏色分種類 */
-.c-ski { --c: #1F6F93; } .c-stay { --c: #C92F1C; } .c-rent { --c: #2F4A5A; } .c-eat { --c: #A85F0C; } .c-spa { --c: #6B5A9E; } .c-bus { --c: #1B2E63; }
+.c-ski { --c: #1F6F93; } .c-stay { --c: #C92F1C; } .c-rent { --c: #2F4A5A; } .c-shop { --c: #2F6B4F; } .c-eat { --c: #A85F0C; } .c-spa { --c: #6B5A9E; } .c-bus { --c: #1B2E63; }
 .mapwrap { padding-top: env(safe-area-inset-top); }
 .mapbox { position: relative; height: min(60vh, 560px); overflow: hidden; touch-action: none; background: #F2EFE9; }
 .mapin { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
