@@ -1,10 +1,12 @@
 import { SKI, CONTACTS, PLACES, DAYS } from '../data.js';
-import { weatherLine } from '../weather.js';
+import { weatherLine, topLine } from '../weather.js';
 import { tag, nav, tel, md, week, stamp, hero, head, btns, paperBtns } from '../ui.js';
 
 const info = x => `<div class="row"><div class="what"><b>${x.what}</b>${tag(x.status)}<p>${x.note}</p>${btns(paperBtns(x.papers))}</div></div>`;
 // 「單板加雪靴一天 ¥3,500」拆成左邊名稱、右邊價格；沒有價格的是提醒
 const PRICE = /^(.*) (¥[\d,]+)$/;
+
+const nb = (line, first = t => `<span class="nb">${t}</span>`) => line.split('　').map((t, i) => (i ? `<span class="nb">${t}</span>` : first(t))).join('<wbr>');
 
 function weather(w) {
   if (!w) return `<div class="row"><div class="what"><b>${weatherLine(w, '')}</b></div></div>`;
@@ -12,8 +14,8 @@ function weather(w) {
   const trip = new Set(DAYS.map(d => d.date));
   const mine = w.days.filter(d => trip.has(d.date));
   const list = mine.length ? mine : w.days.slice(0, 7);
-  return `<div class="card">${list.map(d => `<div class="row"><div class="when sm">${md(d.date)}<small>星期${week(d.date)}</small></div><div class="what">${weatherLine(w, d.date).split('　').map((t, i) => (i ? `<span class="nb">${t}</span>` : `<b>${t}</b><br>`)).join('<wbr>')}</div></div>`).join('')}</div>
-    <p class="fine">${mine.length ? '' : '出發前 16 天才有旅行那幾天的預報，先列最近 7 天。'}${w.live ? '' : '現在抓不到新的，這是上次的資料。'}更新時間 ${stamp(w.at)}。這是山腳的預報估計，不是雪場公告的雪況。資料：Open-Meteo</p>`;
+  return `<div class="card">${list.map(d => `<div class="row"><div class="when sm">${md(d.date)}<small>星期${week(d.date)}</small></div><div class="what">${nb(weatherLine(w, d.date), t => `<b>${t}</b><br>`)}${topLine(d) && `<p>${nb(topLine(d))}</p>`}</div></div>`).join('')}</div>
+    <p class="fine">${mine.length ? '' : '出發前 16 天才有旅行那幾天的預報，先列最近 7 天。'}${w.live ? '' : '現在抓不到新的，這是上次的資料。'}更新時間 ${stamp(w.at)}。每天第一行是山腳，山頂氣溫是依高度推算的。都是預報估計，不是雪場公告的雪況或停駛消息。資料：Open-Meteo</p>`;
 }
 
 export function render(root, ctx) {
