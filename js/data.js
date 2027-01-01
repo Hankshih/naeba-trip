@@ -16,7 +16,7 @@ export const PLACES = {
   tomiyaRental: { map: 'naeba', cat: 'rent', minor: true, name: 'TOMIYA RENTAL', lat: 36.7953131, lon: 138.7870327, note: '在 Tomiya 旁邊，價格沒查到' },
   hiuchi: { map: 'naeba', cat: 'spa', minor: true, name: '火打の湯（日帰りセンター）', short: '火打の湯', lat: 36.7956719, lon: 138.7848437, note: '付費泡湯，雪場旁邊' },
   yukisasa: { map: 'naeba', cat: 'spa', name: '雪ささの湯', short: '雪ささの湯', lat: 36.7887425, lon: 138.795375, note: '日歸溫泉。金六有優惠券' },
-  musashi: { map: 'naeba', cat: 'stay', name: '苗場武藏賓館', short: '武藏', lat: 36.7909285, lon: 138.790294, note: '共用衛浴，不含餐', tel: '025-789-2123', ja: '苗場ムサシ', addr: '新潟県南魚沼郡湯沢町三国222' },
+  musashi: { map: 'naeba', cat: 'stay', name: '苗場武藏賓館', short: '武藏', lat: 36.7909285, lon: 138.790294, note: '共用衛浴，不含餐。入住 15:00–23:00，退房 7:00–10:00，可以放雪具', tel: '025-789-2123', ja: '苗場ムサシ', addr: '新潟県南魚沼郡湯沢町三国222' },
   yamanoyu: { map: 'naeba', cat: 'stay', name: '苗場 山乃湯', short: '山乃湯', lat: 36.789829, lon: 138.7906465, note: '共用衛浴' },
   petit: { map: 'naeba', cat: 'stay', name: 'Petit Hotel 雪ッ子荘', short: 'Petit', lat: 36.7906698, lon: 138.7894683, note: '共用衛浴，到店付款' },
   tomiya: { map: 'naeba', cat: 'stay', name: 'View Resort Inn Tomiya', short: 'Tomiya', lat: 36.7955434, lon: 138.7871115, note: '離雪場最近' },
@@ -140,7 +140,7 @@ export const DAYS = [
 ];
 
 export const SKI = {
-  ticket: { what: 'Mt.Naeba 1 日券 3 張', note: '一天一張，苗場和神樂都能滑。完美行買的，兌換方式出發前確認', status: 'todo', papers: ['lift'] },
+  ticket: { what: 'Mt.Naeba 1 日券，每人 3 張', note: '兩人的都買好了。一人一天一張，苗場和神樂都能滑。兌換方式出發前確認', status: 'todo', papers: ['lift'] },
   night: { what: '夜滑', note: '預計開到 2027/3/21，每天幾點到幾點還沒查到', status: 'todo' },
   gondola: { what: 'ドラゴンドラ（往神樂）', note: '預計開到 2027/3/22。雪票含不含，出發前確認', status: 'todo' },
   lesson: { date: null, what: '教練課一天', note: '哪一天、找誰還沒決定', status: 'todo' },
@@ -204,9 +204,9 @@ export const PHRASES = [
 export const TALK = 'https://claude.ai/new?q=%E8%AB%8B%E9%96%8B%E5%95%9F%E5%8D%B3%E6%99%82%E7%BF%BB%E8%AD%AF%EF%BC%8C%E5%B9%AB%E6%88%91%E5%92%8C%E8%AA%AA%E6%97%A5%E6%96%87%E7%9A%84%E4%BA%BA%E5%B0%8D%E8%A9%B1%E3%80%82%E6%88%91%E8%AA%AA%E4%B8%AD%E6%96%87%E3%80%82';
 
 export const CHECKLIST = [
-  { id: 'own', name: '自己帶', items: ['護照', '雪衣、雪褲', '手套', '護目鏡', '保暖內層、雪襪', '日圓現金（金六只收現金）', '信用卡', '充電器、行動電源', '防曬、護唇膏', '常備藥'] },
-  { id: 'rent', name: '現場租', items: ['雪板', '雪靴', '安全帽'] },
-  { id: 'buy', name: '要買', items: ['暖暖包', '零食（越後湯澤站前）'] },
+  { id: 'own', name: '自己帶', items: ['護照', '雪衣、雪褲', '護目鏡', '保暖內層、雪襪', '日圓現金（金六只收現金）', '信用卡', '充電器、行動電源', '防曬、護唇膏', '常備藥'] },
+  { id: 'rent', name: '現場租', items: ['雪板', '雪靴'] },
+  { id: 'buy', name: '要買', items: ['護甲（2/20 御茶水）', '手套（2/20 御茶水）', '安全帽（2/20 御茶水）', '暖暖包', '零食（越後湯澤站前）'] },
 ];
 
 export const MAPS = {
