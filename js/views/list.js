@@ -51,7 +51,7 @@ function ledgerHtml(ctx, error, draft = {}) {
       <button class="btn solid wide" type="submit">記一筆</button>
     </form>
     ${Object.keys(byDay).sort().map(d => `${head(`${md(d)}（${week(d)}）`, `<span class="n">NT$ ${money(byDay[d])}</span>`)}<div class="card">${list.filter(x => x.date === d).map(x => `
-      <div class="row"><div class="what"><b>${esc(x.what)}</b><p>${esc(x.cat)}，付款：${payName(x.pay, PAYS)}${x.cur === 'JPY' ? `，約 NT$ ${money(toTwd(x, rate))}` : ''}</p></div>
+      <div class="row"><div class="what"><b>${esc(x.what)}</b><p>${esc(x.cat)}，付款：${payName(x.pay, PAYS)}${x.cur === 'JPY' ? `，約 NT$\u00a0${money(toTwd(x, rate))}` : ''}</p></div>
       <div class="amt">${x.cur === 'JPY' ? '¥' : 'NT$ '}${money(x.amount)}</div><button class="x" type="button" data-del="${x.id}" aria-label="刪除 ${esc(x.what)}">刪除</button></div>`).join('')}</div>`).join('')}
     ${head('匯率')}<form id="rate" class="add"><label>1 日圓等於多少台幣<input name="r" inputmode="decimal" value="${rate}"></label><button class="btn ink" type="submit">更新</button></form>
     <div class="btns"><button class="btn" type="button" data-rate>用今天匯率</button></div>
