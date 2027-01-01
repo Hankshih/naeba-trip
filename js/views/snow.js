@@ -30,7 +30,7 @@ function backup(ctx) {
       <div class="row"><div class="what"><b>去程</b><p>${BACKUP.from} → ${BACKUP.to}</p></div></div>
       ${runsGrid(t.go, () => false)}
       <div class="row"><div class="what"><b>回程，末班 ${last.dep}</b><p>${BACKUP.to} → ${BACKUP.from}</p></div></div>
-      ${runsGrid(t.back, r => r === last, '末班')}
+      ${runsGrid(t.back, r => r === last, '・末班')}
       <div class="row">${linkBtn({ name: `官方${TABLE[kind]}（PDF）`, url: t.pdf })}</div></details>`;
   };
   return `${head('ドラゴンドラ停駛怎麼辦')}<div class="card">${BACKUP.steps.map(step).join('')}

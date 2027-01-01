@@ -189,12 +189,13 @@ export const DAYS = [
 
 export const SKI = {
   ticket: { what: 'Mt.Naeba 1 日券，每人 3 張', note: '兩人的都買好了。一人一天一張，苗場和神樂都能滑。兌換方式出發前確認', status: 'todo', papers: ['lift'] },
-  night: { what: '夜滑', note: '預計開到 2027/3/21，每天幾點到幾點還沒查到', status: 'todo' },
-  gondola: { what: 'ドラゴンドラ（往神樂）', note: '預計開到 2027/3/22。雪票含不含，出發前確認', status: 'todo' },
+  night: { what: '夜滑', note: '17:00–20:30，開到 2027/3/21，天候差會停。1 日券能不能滑夜場還沒確認', status: 'tentative' },
+  gondola: { what: 'ドラゴンドラ（往神樂）', note: 'Mt.Naeba 1 日券可以搭，開到 2027/3/22，強風會停。時間約 8:15–14:30，下行末班 15:30（非官方網站，以現場為準）' },
   lesson: { date: null, what: '教練課一天', note: '哪一天、找誰還沒決定', status: 'todo' },
   rental: { place: 'kinroku', what: '金六イレブン', lines: ['單板加雪靴一天 ¥3,500', '安全帽一天 ¥1,500', '雪靴 29 cm 以上一天加 ¥500', '只收現金，要帶證件'] },
   links: [
     { name: '雪況、雪道圖', url: 'https://www.princehotels.co.jp/ski/naeba/winter/coursemap/' },
+    { name: '即時攝影機', url: 'https://www.princehotels.co.jp/ski/naeba/livecamera/' },
     { name: '苗場官網', url: 'https://www.princehotels.co.jp/ski/naeba/' },
     { name: '神樂官網', url: 'https://www.princehotels.co.jp/ski/kagura/' },
     { name: '金六價目表', url: 'https://kin611.com/rental/price/' },
