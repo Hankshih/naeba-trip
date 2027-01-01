@@ -48,6 +48,11 @@ test('金額只收大於 0 的數字', () => {
   for (const bad of ['', '0', '-5', 'abc', ' ']) assert.equal(L.parseAmount(bad), null);
 });
 
+test('匯率網站的內容看得懂才用，取到小數 4 位', () => {
+  assert.equal(L.parseRate({ result: 'success', rates: { TWD: 0.203594 } }), 0.2036);
+  for (const bad of [null, {}, { result: 'error', rates: { TWD: 0.2 } }, { result: 'success' }, { result: 'success', rates: { TWD: 0 } }, { result: 'success', rates: { TWD: '0.2' } }]) assert.equal(L.parseRate(bad), null);
+});
+
 test('記帳換成台幣後加總', () => {
   const list = [
     { date: '2027-02-20', amount: 1000, cur: 'JPY' },

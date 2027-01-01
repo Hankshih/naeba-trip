@@ -45,6 +45,11 @@ export function parseAmount(text) {
   const n = Number(String(text).replace(/[,\s]/g, ''));
   return Number.isFinite(n) && n > 0 ? n : null;
 }
+// 匯率網站回傳的內容，抓不到台幣就回 null
+export function parseRate(json) {
+  const r = json?.result === 'success' ? json.rates?.TWD : null;
+  return Number.isFinite(r) && r > 0 ? Math.round(r * 1e4) / 1e4 : null;
+}
 export const toTwd = (x, rate) => (x.cur === 'JPY' ? x.amount * rate : x.amount);
 export function sumLedger(list, rate) {
   const byDay = {};
