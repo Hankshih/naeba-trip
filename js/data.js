@@ -209,6 +209,12 @@ export const CHECKLIST = [
   { id: 'buy', name: '要買', items: ['護甲（2/20 御茶水）', '手套（2/20 御茶水）', '安全帽（2/20 御茶水）', '暖暖包', '零食（越後湯澤站前）'] },
 ];
 
+// 出門前檢查：ski 滑雪日；leave 退房日（STAYS 的 to 那天）
+export const PACK = {
+  ski: ['雪票', '手套', '護目鏡', '安全帽', '房卡', '手機', '現金', '信用卡', '暖暖包'],
+  leave: ['護照', '錢包', '充電器', '行動電源', '常備藥', '雪衣褲', '手套', '護目鏡'],
+};
+
 export const MAPS = {
   naeba: {
     title: '苗場', img: 'assets/base_osm.jpg', bounds: { w: 138.745, e: 138.835, s: 36.775, n: 36.965 },

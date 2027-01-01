@@ -1,10 +1,11 @@
-import { BUYS, DAYS, PLACES, STAYS, BUSES, SKI, TRIP } from '../data.js';
-import { laterRuns, stayOn, nextIndex, upcoming, untilText, daysBetween } from '../logic.js';
+import { BUYS, DAYS, PACK, PLACES, STAYS, BUSES, SKI, TRIP } from '../data.js';
+import { laterRuns, packFor, stayOn, nextIndex, upcoming, untilText, daysBetween } from '../logic.js';
 import { load, save, isBroken } from '../store.js';
 import { weatherLine } from '../weather.js';
 import { tag, nav, week, md, hero, head, split, cnRange, esc, btns, jaCard, paperBtns, linkBtn } from '../ui.js';
 
 let failed = false;
+const opened = {}; // 出門前檢查：哪一天被手動展開或收起
 const keyOf = (date, it) => `${date}:${it.what}`;
 
 const row = ({ when, what, note, later, place, status, next, papers, ja, link, tick }) => {
@@ -48,6 +49,19 @@ function buyCard(ctx, done) {
   return `${head('出發前要買')}<div class="card">${rows.join('')}</div>`;
 }
 
+// 出門前檢查。當天還沒勾完就展開；出發前只列文字
+function packCard(day, ctx, done, started) {
+  const items = packFor(day, STAYS, PACK);
+  if (!items.length) return '';
+  const keys = items.map(t => `${day.date}:check:${t}`);
+  const n = keys.filter(k => done[k]).length;
+  const open = opened[day.date] ?? (day.date === ctx.today && n < items.length);
+  const body = started
+    ? items.map((t, i) => `<div class="check"><input type="checkbox" id="pack${i}" data-k="${esc(keys[i])}"${done[keys[i]] ? ' checked' : ''}><label for="pack${i}">${esc(t)}</label></div>`).join('')
+    : `<div class="row"><div class="what"><p>${items.map(esc).join('、')}</p></div></div>`;
+  return `<details class="pack"${open ? ' open' : ''}><summary>出門前檢查${started ? `<span>${n} / ${items.length}</span>` : ''}</summary>${body}</details>`;
+}
+
 export function render(root, ctx) {
   const day = DAYS.find(d => d.date === ctx.day);
   const done = load('done', {});
@@ -72,6 +86,7 @@ export function render(root, ctx) {
     <div class="days">${DAYS.map(d => `<button type="button" data-d="${d.date}" aria-pressed="${d === day}" aria-label="${md(d.date)} 星期${week(d.date)}"${d.date === ctx.today ? ' class="today"' : ''}><span>${+d.date.slice(8)}</span><small>${week(d.date)}</small></button>`).join('')}</div>
     ${day.date === ctx.today ? todayCard(day, ctx, isDone, stay) : ''}
     ${left > 0 ? buyCard(ctx, done) : ''}
+    ${packCard(day, ctx, done, started)}
     ${head(day.title, left > 0 ? `<span class="n">還有 <em>${left}</em> 天</span>` : '')}
     ${day.note || day.area === 'naeba' ? `<p class="about">${[day.note, day.area === 'naeba' && `苗場天氣：${weatherLine(ctx.weather, day.date) || '沒有這天的資料'}`].filter(Boolean).join('<br>')}</p>` : ''}
     <div class="card">${rows.join('')}</div>
@@ -83,7 +98,14 @@ export function render(root, ctx) {
     if (e.target.checked) all[k] = true;
     else delete all[k];
     failed = !save('done', all);
+    // 勾完就自動收起，不管之前是不是手動展開的
+    if (k.startsWith(`${day.date}:check:`) && packFor(day, STAYS, PACK).every(t => all[`${day.date}:check:${t}`])) delete opened[day.date];
     render(root, ctx);
+  };
+  // 不用 toggle 事件：每分鐘重畫時它也會觸發
+  root.onclick = e => {
+    const s = e.target.closest('.pack > summary');
+    if (s) opened[day.date] = !s.parentElement.open;
   };
   root.querySelector('.days').onclick = e => {
     const b = e.target.closest('button');
