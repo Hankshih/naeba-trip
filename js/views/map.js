@@ -3,6 +3,7 @@ import { metres } from '../logic.js';
 import { createMap } from '../map.js';
 import { icon, iconOf } from '../icons.js';
 import { nav, tel, tag } from '../ui.js';
+import * as metro from './metro.js';
 
 let which = 'naeba';
 const far = m => (m >= 1000 ? (m / 1000).toFixed(1) + ' km' : Math.round(m / 10) * 10 + ' m');
@@ -19,7 +20,11 @@ function details(p, cfg) {
 }
 const line = p => `<div class="row" data-row="${p.id}"><button class="go" type="button" data-go="${p.id}">${mark(p)}<span class="what"><b>${p.name}</b>${status(p)}<p>${p.note}</p></span></button>${nav(p)}</div>`;
 
+const seg = () => `<div class="seg">${[...Object.entries(MAPS).map(([id, m]) => [id, m.title]), ['metro', '東京地鐵']].map(([id, name]) => `<button type="button" data-m="${id}" aria-pressed="${id === which}">${name}</button>`).join('')}</div>`;
+
 export function render(root, ctx) {
+  const change = m => { which = m; render(root, ctx); };
+  if (which === 'metro') return metro.render(root, ctx, seg(), change);
   const cfg = MAPS[which];
   const chosen = new Set(STAYS.map(s => s.place)); // 住宿只標已選的
   const pins = Object.entries(PLACES).map(([id, p]) => ({ id, ...p }))
@@ -36,7 +41,7 @@ export function render(root, ctx) {
     <div class="mapwrap"><div class="mapbox"></div></div>
     <div class="tools"><button type="button" data-a="home">${which === 'naeba' ? '小街' : '上野'}</button><button type="button" data-a="all">看全部</button><button type="button" data-z="0.625" aria-label="縮小">−</button><button type="button" data-z="1.6" aria-label="放大">＋</button></div>
     <div class="chips" aria-label="圖示說明，點一下可以隱藏或顯示">${cats.map(c => `<button type="button" data-c="${c}" aria-pressed="true"><span class="marks">${[...new Set(pins.filter(p => p.cat === c).map(iconOf))].map(i => mark({ cat: c, icon: i })).join('')}</span>${CATS[c]}</button>`).join('')}</div>
-    <div class="seg">${Object.entries(MAPS).map(([id, m]) => `<button type="button" data-m="${id}" aria-pressed="${id === which}">${m.title}</button>`).join('')}</div>
+    ${seg()}
     <section class="pick" aria-live="polite"></section>
     ${main.map(line).join('')}
     ${eat.length ? `<details><summary>${mark({ cat: 'eat' })}${CATS.eat} ${eat.length} 間</summary>${eat.map(line).join('')}</details>` : ''}
@@ -53,7 +58,7 @@ export function render(root, ctx) {
     const { z, a, m, c, go } = b.dataset;
     if (z) map.zoom(+z);
     if (a) map[a]();
-    if (m) { which = m; render(root, ctx); }
+    if (m) change(m);
     if (c) b.setAttribute('aria-pressed', String(map.toggle(c)));
     if (go) { map.pick(go, true); scrollTo({ top: 0, behavior: 'smooth' }); }
   };
