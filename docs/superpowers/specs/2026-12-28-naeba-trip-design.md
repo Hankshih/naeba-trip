@@ -74,6 +74,8 @@
 
 住宿圖示只留已選的，沒選的不放。底圖要保留「© OpenStreetMap contributors」。
 
+**東京地鐵**（2027-01-02 加）：第三張地圖，用 canvas 自己畫（`js/metro.js`），離線能看、放大不會糊。官方路線圖轉載要許可，所以只放連結。13 條地鐵全畫，JR 山手線、總武線和京成只畫市區段。會搭的路段在 `RAILS`，有 `stay` 的跟著飯店走，換東京的飯店要重寫，不然測試會擋。
+
 ### 3.4 交通住宿
 
 - 去程和回程航班、Skyliner、新幹線。
@@ -256,4 +258,8 @@ README.md               怎麼預覽、怎麼改行程、怎麼發布
 - 金六地址：https://kin611.com/rental/access/
 - 駐日代表處急難電話：https://www.boca.gov.tw/sp-foof-countrycp-03-29-77969-03-1.html
 - UNIQLO 御徒町店營業時間、地址（2026/12/30 查）：https://mitsui-shopping-park.com/urban/yoshiike/store/600358.html 、https://www.navitime.co.jp/category/0401008/13106/
+- 地鐵車站位置：OpenStreetMap，經 Overture Maps 2026-12-16 版取得
+- 地鐵票價（2027/1/2 查）：https://www.tokyometro.jp/ticket/types/regular/index.html 、https://ekitan.com/transit/fare/sf-8932/st-2021 （大江戶線）；JR：https://ekitan.com/transit/fare/sf-1627/st-1762
+- 地鐵路線圖轉載規定（2027/1/2 查）：https://www.tokyometro.jp/terms/index.html
+- 車站到店家、飯店的走路時間（2027/1/2 查）：https://store.victoria.supersports.com/21001 、https://www.jalan.net/yad380759/ 、https://www.jalan.net/yad361698/
 - 免稅新制，出國時才退稅（2026/12/30 查）：https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html

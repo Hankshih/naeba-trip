@@ -44,7 +44,7 @@ export const PLACES = {
   nippori: { map: 'tokyo', cat: 'bus', icon: 'train', name: '日暮里站', short: '日暮里', lat: 35.72806, lon: 139.7708, note: 'Skyliner 停靠' },
   akihabara: { map: 'tokyo', cat: 'bus', icon: 'train', name: '秋葉原站', short: '秋葉原', lat: 35.69834, lon: 139.77312, note: 'JR、日比谷線' },
   tokyo: { map: 'tokyo', cat: 'bus', icon: 'train', name: '東京站', short: '東京', lat: 35.68124, lon: 139.76712, note: '新幹線、JR 各線' },
-  kodenma: { map: 'tokyo', cat: 'bus', icon: 'train', name: '小傳馬町站', short: '小傳馬町', lat: 35.69011, lon: 139.77795, note: '日比谷線，離 Kazusaya 最近' },
+  kodenma: { map: 'tokyo', cat: 'bus', icon: 'train', name: '小傳馬町站', short: '小傳馬町', lat: 35.69011, lon: 139.77795, note: '日比谷線，走到 Kazusaya 約 5 分' },
 };
 
 // 換飯店：把 place 改成上面的代號就好，行程、地圖、交通住宿會一起變
@@ -271,6 +271,33 @@ export const PACK = {
   ski: ['雪票', '手套', '護目鏡', '安全帽', '房卡', '手機', '現金', '信用卡', '暖暖包'],
   leave: ['護照', '錢包', '充電器', '行動電源', '常備藥', '雪衣褲', '手套', '護目鏡'],
 };
+
+// 在東京會搭的電車，顯示在地圖分頁的「東京地鐵」。line 是 metro-data.js 的代號，站名照現場看板寫，站數自動算。
+// stay：只有住那間飯店才用得到，換飯店要重寫。fare 是一個人刷交通卡的票價。toward 是月台看板上的方向，see 是地圖上要一起看到的站
+export const RAILS = [
+  { id: 'in', date: '2027-02-19', when: '晚上', stay: 'kazusaya', what: '京成上野 → Kazusaya', fare: 178,
+    legs: [{ line: 'H', from: '上野', to: '小伝馬町', toward: '中目黒' }],
+    see: '京成上野', before: '出京成上野站，走到日比谷線上野站', after: '走路約 5 分到飯店' },
+  { id: 'bags', date: '2027-02-20', when: '早上', stay: 'kazusaya', what: 'Kazusaya → 上野', fare: 178,
+    legs: [{ line: 'H', from: '小伝馬町', to: '上野', toward: '北千住' }],
+    after: '到上野站寄放行李' },
+  { id: 'shop', date: '2027-02-20', when: '11:00 前', what: '上野 → 御茶水 Victoria', fare: 155,
+    legs: [{ line: 'JY', from: '上野', to: '秋葉原', toward: '東京、品川' }, { line: 'JB', from: '秋葉原', to: '御茶ノ水', toward: '新宿、中野' }],
+    after: '走路約 8 分到 Victoria' },
+  { id: 'back', date: '2027-02-20', when: '逛完', what: '御茶水 → 上野', fare: 155,
+    legs: [{ line: 'JB', from: '御茶ノ水', to: '秋葉原', toward: '千葉' }, { line: 'JY', from: '秋葉原', to: '上野', toward: '上野、池袋' }],
+    after: '拿行李，轉新幹線' },
+  { id: 'hotel', date: '2027-02-24', when: '傍晚', stay: 'villa', what: '上野 → Villa Fontaine', fare: 155,
+    legs: [{ line: 'JY', from: '上野', to: '御徒町', toward: '東京、品川' }],
+    after: '從北口走路約 10 分到飯店。UNIQLO 就在御徒町站旁邊' },
+  { id: 'out', date: '2027-02-25', when: '早上', stay: 'villa', what: 'Villa Fontaine → 京成上野', fare: 178,
+    legs: [{ line: 'E', from: '新御徒町', to: '上野御徒町', toward: '飯田橋、都庁前' }],
+    see: '京成上野', before: '飯店走路約 3 分到新御徒町站 A2 出口', after: '走到京成上野站，直線約 400 公尺，接 Skyliner' },
+];
+export const RAIL_LINKS = [
+  { name: '官方地鐵路線圖', url: 'https://www.tokyometro.jp/en/subwaymap/index.html' },
+  { name: '各種語言版本', url: 'https://www.gotokyo.org/tc/plan/getting-around/subways/index.html' },
+];
 
 export const MAPS = {
   naeba: {
